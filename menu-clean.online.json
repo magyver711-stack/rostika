@@ -1,0 +1,1517 @@
+{
+  "source": "https://rostikarestaurantss.menusbee.com/?lang=ar",
+  "photo_source": "https://www.facebook.com/RostikaRestaurantss",
+  "verified_date": "2026-12-12",
+  "omitted": [
+    {
+      "section": "روستيكا ساندويتش",
+      "name": "ساندويتش كريسبي",
+      "reason": "سعر البطاقة 45 - 65 والسعر في الوصف 40"
+    },
+    {
+      "section": "فطائر روستيكا حلو",
+      "name": "فطيرة ملوكي",
+      "reason": "غير متوفر؛ توجد نسخة متاحة من نفس الصنف"
+    }
+  ],
+  "sections": [
+    {
+      "name": "روستيكا كريب",
+      "id": "category-3916",
+      "items": [
+        {
+          "name": "كريب مشكل لحوم",
+          "description": "",
+          "price": 120,
+          "variants": []
+        },
+        {
+          "name": "كريب روستيكا",
+          "description": "",
+          "price": 125,
+          "variants": []
+        },
+        {
+          "name": "كريب مشكل جبن",
+          "description": "",
+          "price": 80,
+          "variants": []
+        },
+        {
+          "name": "كريب مشكل فراخ",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "كريب كفتة",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "كريب كريسبي",
+          "description": "بارد / حار",
+          "price": 65,
+          "variants": []
+        },
+        {
+          "name": "كريب فاهيتا",
+          "description": "",
+          "price": 115,
+          "variants": []
+        },
+        {
+          "name": "كريب سوبر كرانشي",
+          "description": "بارد / حار",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "كريب زنجر",
+          "description": "بارد / حار",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "كريب كوردن بلو",
+          "description": "",
+          "price": 95,
+          "variants": []
+        },
+        {
+          "name": "كريب شيش",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "كريب فرايداي",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "كريب سويت شيلي",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "كريب فولكانو",
+          "description": "",
+          "price": 115,
+          "variants": []
+        },
+        {
+          "name": "كريب سوبر تشيكن",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "كريب كومبو لحوم",
+          "description": "",
+          "price": 120,
+          "variants": []
+        },
+        {
+          "name": "كريب سموكي",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "كريب سوبر بويكا",
+          "description": "",
+          "price": 115,
+          "variants": []
+        },
+        {
+          "name": "كريب جمبري",
+          "description": "",
+          "price": 170,
+          "variants": []
+        },
+        {
+          "name": "كريب سي فود",
+          "description": "",
+          "price": 180,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "روستيكا ساندويتش",
+      "id": "category-3917",
+      "items": [
+        {
+          "name": "ساندويتش كرانشي",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 70
+            },
+            {
+              "name": "كبير",
+              "price": 90
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش شيش طاووق",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 60
+            },
+            {
+              "name": "كبير",
+              "price": 80
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش كوردن بلو",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 70
+            },
+            {
+              "name": "كبير",
+              "price": 90
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش مشوي صدور",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 75
+            },
+            {
+              "name": "كبير",
+              "price": 95
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش فرايداي",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 75
+            },
+            {
+              "name": "كبير",
+              "price": 95
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش فاهيتا",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 75
+            },
+            {
+              "name": "كبير",
+              "price": 95
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش شاورما",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 70
+            },
+            {
+              "name": "كبير",
+              "price": 90
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش كفتة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 75
+            },
+            {
+              "name": "كبير",
+              "price": 95
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش كبدة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 40
+            },
+            {
+              "name": "كبير",
+              "price": 60
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش جمبري",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 85
+            },
+            {
+              "name": "كبير",
+              "price": 120
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش سي فود",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 85
+            },
+            {
+              "name": "كبير",
+              "price": 120
+            }
+          ]
+        },
+        {
+          "name": "ساندويتش بورجر",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "سينجل",
+              "price": 75
+            },
+            {
+              "name": "دابل",
+              "price": 90
+            },
+            {
+              "name": "بيض",
+              "price": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "بيتزا روستيكا",
+      "id": "category-3918",
+      "items": [
+        {
+          "name": "بيتزا روستيكا",
+          "description": "ربع مشكل لحوم + ربع مشكل فراخ + ربع مشكل جبن + ربع سي فود",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 240
+            },
+            {
+              "name": "كبير",
+              "price": 300
+            }
+          ]
+        },
+        {
+          "name": "بيتزا سوبر سوبرسم",
+          "description": "سلامي + روزبيف + بسطرمة + مشروم",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 160
+            },
+            {
+              "name": "كبير",
+              "price": 240
+            }
+          ]
+        },
+        {
+          "name": "بيتزا فورماجيو",
+          "description": "شيدر + كيري + رومي + موزاريلا",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 80
+            },
+            {
+              "name": "وسط",
+              "price": 120
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "بيتزا مارجريتا",
+          "description": "موزاريلا + رومي",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 60
+            },
+            {
+              "name": "وسط",
+              "price": 90
+            },
+            {
+              "name": "كبير",
+              "price": 130
+            }
+          ]
+        },
+        {
+          "name": "بيتزا مشكل فراخ",
+          "description": "شاورما فراخ + مشوي صدور + رومي مدخن",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "بيتزا سوبر سموكد",
+          "description": "لحم مدخن + بسطرمة + سلامي + كيري",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        },
+        {
+          "name": "بيتزا تشيكن رانش",
+          "description": "قطع ستربس مع صوص الرانش",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 140
+            },
+            {
+              "name": "كبير",
+              "price": 210
+            }
+          ]
+        },
+        {
+          "name": "بيتزا تشيكن سوشي",
+          "description": "قطع الستربس الحار",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 95
+            },
+            {
+              "name": "وسط",
+              "price": 140
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "بيتزا كرانشي",
+          "description": "ستربس + رومي مدخن",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 180
+            }
+          ]
+        },
+        {
+          "name": "بيتزا بويكا",
+          "description": "بانيه + كريسبي + كوردن بلو + رومي مدخن + صوص شيدر",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 80
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 190
+            }
+          ]
+        },
+        {
+          "name": "بيتزا شاورما",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "بيتزا بافلو بورجر",
+          "description": "بورجر + صوص بافلو + خس كابوتشي",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 190
+            }
+          ]
+        },
+        {
+          "name": "بيتزا بسطرمة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 180
+            }
+          ]
+        },
+        {
+          "name": "بيتزا سي رانش",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 150
+            },
+            {
+              "name": "وسط",
+              "price": 250
+            },
+            {
+              "name": "كبير",
+              "price": 350
+            }
+          ]
+        },
+        {
+          "name": "بيتزا تشيكن بافلو",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 90
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 190
+            }
+          ]
+        },
+        {
+          "name": "بيتزا تشيكن باربيكيو",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        },
+        {
+          "name": "بيتزا هاواي",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 85
+            },
+            {
+              "name": "وسط",
+              "price": 130
+            },
+            {
+              "name": "كبير",
+              "price": 185
+            }
+          ]
+        },
+        {
+          "name": "بيتزا جمبري",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 160
+            },
+            {
+              "name": "وسط",
+              "price": 250
+            },
+            {
+              "name": "كبير",
+              "price": 350
+            }
+          ]
+        },
+        {
+          "name": "بيتزا سي فود",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 150
+            },
+            {
+              "name": "وسط",
+              "price": 250
+            },
+            {
+              "name": "كبير",
+              "price": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "فطائر روستيكا حادق",
+      "id": "category-3919",
+      "items": [
+        {
+          "name": "فطيرة روستيكا",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 280
+            },
+            {
+              "name": "كبير",
+              "price": 350
+            }
+          ]
+        },
+        {
+          "name": "فطيرة مشكل جبن",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        },
+        {
+          "name": "فطيرة كيري",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 160
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        },
+        {
+          "name": "فطيرة مشكل لحوم",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 125
+            },
+            {
+              "name": "وسط",
+              "price": 185
+            },
+            {
+              "name": "كبير",
+              "price": 280
+            }
+          ]
+        },
+        {
+          "name": "فطيرة بسطرمة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 110
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        },
+        {
+          "name": "فطيرة سجق",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 210
+            }
+          ]
+        },
+        {
+          "name": "فطيرة سوسيس",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 210
+            }
+          ]
+        },
+        {
+          "name": "فطيرة ستالي",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 125
+            },
+            {
+              "name": "وسط",
+              "price": 185
+            },
+            {
+              "name": "كبير",
+              "price": 270
+            }
+          ]
+        },
+        {
+          "name": "فطيرة مشكل فراخ",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 130
+            },
+            {
+              "name": "وسط",
+              "price": 180
+            },
+            {
+              "name": "كبير",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "name": "فطيرة شاورما فراخ",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 120
+            },
+            {
+              "name": "وسط",
+              "price": 180
+            },
+            {
+              "name": "كبير",
+              "price": 240
+            }
+          ]
+        },
+        {
+          "name": "فطيرة جمبري",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 175
+            },
+            {
+              "name": "وسط",
+              "price": 260
+            },
+            {
+              "name": "كبير",
+              "price": 365
+            }
+          ]
+        },
+        {
+          "name": "فطيرة سي فود",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 180
+            },
+            {
+              "name": "وسط",
+              "price": 280
+            },
+            {
+              "name": "كبير",
+              "price": 380
+            }
+          ]
+        },
+        {
+          "name": "فطيرة تونة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 110
+            },
+            {
+              "name": "وسط",
+              "price": 155
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ساندويتش فطير روستيكا",
+      "id": "category-3920",
+      "items": [
+        {
+          "name": "ساندويتش فطير مشكل جبن",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير كيري",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير مشكل لحوم",
+          "description": "",
+          "price": 125,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير بسطرمة",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير سجق",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير ستالي",
+          "description": "",
+          "price": 125,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير شاورما فراخ",
+          "description": "",
+          "price": 120,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير مشكل فراخ",
+          "description": "",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير سوسيس",
+          "description": "",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير جمبري",
+          "description": "",
+          "price": 175,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير سي فود",
+          "description": "",
+          "price": 180,
+          "variants": []
+        },
+        {
+          "name": "ساندويتش فطير تونة",
+          "description": "",
+          "price": 110,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "فطائر روستيكا حلو",
+      "id": "category-3921",
+      "items": [
+        {
+          "name": "فطيرة فورسيزون",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 175
+            },
+            {
+              "name": "كبير",
+              "price": 290
+            }
+          ]
+        },
+        {
+          "name": "فطيرة بلاك فورست",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 120
+            },
+            {
+              "name": "وسط",
+              "price": 170
+            },
+            {
+              "name": "كبير",
+              "price": 270
+            }
+          ]
+        },
+        {
+          "name": "فطيرة شيكولاتة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ميني",
+              "price": 80
+            },
+            {
+              "name": "صغيرة",
+              "price": 110
+            },
+            {
+              "name": "وسط",
+              "price": 150
+            },
+            {
+              "name": "كبير",
+              "price": 240
+            },
+            {
+              "name": "عائلي",
+              "price": 300
+            }
+          ]
+        },
+        {
+          "name": "فطيرة لوتس",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ميني",
+              "price": 75
+            },
+            {
+              "name": "صغيرة",
+              "price": 105
+            },
+            {
+              "name": "وسط",
+              "price": 140
+            },
+            {
+              "name": "كبير",
+              "price": 230
+            },
+            {
+              "name": "عائلي",
+              "price": 290
+            }
+          ]
+        },
+        {
+          "name": "فطيرة ملوكي",
+          "description": "زبيب + جوز هند + عسل",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 65
+            },
+            {
+              "name": "وسط",
+              "price": 100
+            },
+            {
+              "name": "كبير",
+              "price": 140
+            }
+          ]
+        },
+        {
+          "name": "فطيرة اسكندرية",
+          "description": "خوخ + ثشطة + عسل",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 100
+            },
+            {
+              "name": "وسط",
+              "price": 140
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "فطيرة بلح",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 60
+            },
+            {
+              "name": "وسط",
+              "price": 90
+            },
+            {
+              "name": "كبير",
+              "price": 120
+            }
+          ]
+        },
+        {
+          "name": "فطيرة سكر",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 30
+            },
+            {
+              "name": "وسط",
+              "price": 50
+            },
+            {
+              "name": "كبير",
+              "price": 70
+            }
+          ]
+        },
+        {
+          "name": "فطيرة كاستر",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 35
+            },
+            {
+              "name": "وسط",
+              "price": 55
+            },
+            {
+              "name": "كبير",
+              "price": 75
+            }
+          ]
+        },
+        {
+          "name": "فطيرة قرفة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "صغير",
+              "price": 40
+            },
+            {
+              "name": "وسط",
+              "price": 60
+            },
+            {
+              "name": "كبير",
+              "price": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "فطير مشلتت",
+      "id": "category-3922",
+      "items": [
+        {
+          "name": "فطير مشلتت سادة",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 160
+            },
+            {
+              "name": "كبير",
+              "price": 200
+            }
+          ]
+        },
+        {
+          "name": "فطير مشلتت بالبلح",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "وسط",
+              "price": 190
+            },
+            {
+              "name": "كبير",
+              "price": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "باستا روستيكا",
+      "id": "category-3923",
+      "items": [
+        {
+          "name": "مكرونة سموكي",
+          "description": "شيش + ستربس + بيبروني · وسط",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "مكرونة بشاميل",
+          "description": "وسط",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "مكرونة مشكل جبن",
+          "description": "وسط",
+          "price": 100,
+          "variants": []
+        },
+        {
+          "name": "سباجتي جمبري",
+          "description": "وسط",
+          "price": 250,
+          "variants": []
+        },
+        {
+          "name": "مكرونة سي فود",
+          "description": "وسط",
+          "price": 255,
+          "variants": []
+        },
+        {
+          "name": "مكرونة تونة",
+          "description": "وسط",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "مكرونة مشكل لحوم",
+          "description": "وسط",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "مكرونة سوسيس",
+          "description": "وسط",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "مكرونة مشكل فراخ",
+          "description": "وسط",
+          "price": 150,
+          "variants": []
+        },
+        {
+          "name": "مكرونة تشيكن فيجيتريان",
+          "description": "شيش + خضار + صوص احمر · وسط",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "مكرونة تشيكن ألفريدو",
+          "description": "وسط",
+          "price": 150,
+          "variants": []
+        },
+        {
+          "name": "نجرسكو فراخ",
+          "description": "وسط",
+          "price": 150,
+          "variants": []
+        },
+        {
+          "name": "مكرونة روستيكا فراخ",
+          "description": "وسط",
+          "price": 165,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "فتة روستيكا",
+      "id": "category-3924",
+      "items": [
+        {
+          "name": "فتة شاورما فراخ",
+          "description": "",
+          "price": 125,
+          "variants": []
+        },
+        {
+          "name": "فتة جمبري",
+          "description": "",
+          "price": 145,
+          "variants": []
+        },
+        {
+          "name": "فتة سي فود",
+          "description": "",
+          "price": 150,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "وجبات روستيكا",
+      "id": "category-3925",
+      "items": [
+        {
+          "name": "وجبة ميكس جريل",
+          "description": "",
+          "price": 200,
+          "variants": []
+        },
+        {
+          "name": "وجبة شيش طاووق",
+          "description": "",
+          "price": 130,
+          "variants": []
+        },
+        {
+          "name": "وجبة كفتة",
+          "description": "",
+          "price": 140,
+          "variants": []
+        },
+        {
+          "name": "وجبة تكا",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ربع",
+              "price": 115
+            },
+            {
+              "name": "نصف",
+              "price": 225
+            }
+          ]
+        },
+        {
+          "name": "وجبة مشكل فراخ",
+          "description": "كريبسي + ستربس + كوردن بلو",
+          "price": 125,
+          "variants": []
+        },
+        {
+          "name": "وجبة بانيه",
+          "description": "",
+          "price": 80,
+          "variants": []
+        },
+        {
+          "name": "وجبة ستربس",
+          "description": "",
+          "price": 110,
+          "variants": []
+        },
+        {
+          "name": "وجبة جمبري",
+          "description": "",
+          "price": 240,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "مشويات",
+      "id": "category-3926",
+      "items": [
+        {
+          "name": "فرخة مشوية على الفحم",
+          "description": "",
+          "price": 380,
+          "variants": []
+        },
+        {
+          "name": "نصف فرخة مشوية على الفحم",
+          "description": "",
+          "price": 200,
+          "variants": []
+        },
+        {
+          "name": "ربع فرخة مشوية على الفحم",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ورك",
+              "price": 110
+            },
+            {
+              "name": "صدر",
+              "price": 125
+            }
+          ]
+        },
+        {
+          "name": "كفتة مشوية على الفحم",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ربع كيلو",
+              "price": 110
+            },
+            {
+              "name": "نصف كيلو",
+              "price": 200
+            },
+            {
+              "name": "كيلو",
+              "price": 380
+            }
+          ]
+        },
+        {
+          "name": "شيش مشوي على الفحم",
+          "description": "",
+          "price": null,
+          "variants": [
+            {
+              "name": "ربع كيلو",
+              "price": 110
+            },
+            {
+              "name": "نصف كيلو",
+              "price": 200
+            },
+            {
+              "name": "كيلو",
+              "price": 380
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "confirmed": {
+    "name": "كريب مشكل لحوم",
+    "price": 120,
+    "currency": "EGP",
+    "as_of": "2026-12-12"
+  }
+}
