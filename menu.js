@@ -25,11 +25,6 @@
     bar.hidden = bar.hidden ? track.scrollWidth<=track.clientWidth : track.scrollWidth <= track.clientWidth + bar.offsetWidth + 11;
     prev.disabled = Math.abs(track.scrollLeft) < 2;
     next.disabled = Math.abs(track.scrollLeft) >= track.scrollWidth - track.clientWidth - 2;
-    const within=bounds();
-    links.forEach(a => {
-      const at=a.getBoundingClientRect();
-      a.toggleAttribute('data-outside', at.left<within.left-2 || at.right>within.right+2);
-    });
   }
   function queue() {if(!frame)frame=requestAnimationFrame(state);}
   function step(direction) {
