@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a16">
+<meta name="description" content="منيو مطعم روستيكا في المنصورة. فطير شرقي وكريب وبيتزا وحلو. العنوان والمواعيد ورقم الطلب.">
+<title>مطعم روستيكا | المنيو والطلب</title>
+<!-- index-v2: staging copy of the menu page with the WhatsApp order flow. Promote to index.html only after Eslam approves. -->
+<link rel="icon" href="assets/rostika-logo.webp">
+<link rel="preload" href="assets/almarai-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- ===== ORDER FLOW (index-v2) : styles. The original index.html is untouched. ===== -->
+<style>
+/* ==========================================================================
+   ORDER FLOW — index-v2.html only (the original index.html is untouched)
+   Add-to-cart controls, floating cart bar, checkout sheet.
+   Built on the same tokens as style.css: chocolate/cream/gold + deep green.
+   ========================================================================== */
+:root{--wa:#0f7a4c;--wa-hi:#16945c;--wa-lo:#0a5636;--wa-line:rgba(190,255,220,.28)}
+
+/* ---- add-to-cart control on every menu item ---------------------------- */
+.oc{display:inline-flex;align-items:center;flex:none;gap:4px;margin-inline-start:2px}
+.row-main .oc{align-self:center}
+.oc button{border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.oc-add{position:relative;display:grid;place-items:center;inline-size:30px;block-size:30px;border:1px solid var(--line)!important;border-radius:50%;background:rgba(201,169,106,.10)!important;color:var(--gold-2);font-size:19px;line-height:1;transition:transform .12s ease,background-color .14s ease}
+.oc-add::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.oc-add:active{transform:scale(.9)}
+.oc[data-qty="0"] .oc-step{display:none}
+.oc:not([data-qty="0"]) .oc-add{display:none}
+.oc-step{display:inline-flex;align-items:center;gap:1px;border:1px solid var(--line);border-radius:999px;background:rgba(201,169,106,.13);padding:2px}
+.oc-step button{position:relative;display:grid;place-items:center;inline-size:25px;block-size:25px;border-radius:50%;color:var(--gold-2);font-size:16px;line-height:1;transition:background-color .12s ease}
+.oc-step button::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.oc-step button:active{background:rgba(201,169,106,.22)}
+.oc-qty{min-inline-size:15px;text-align:center;font:700 13px/1 Almarai,Tahoma,sans-serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.variants li{align-items:center;gap:6px;padding:3px 8px 3px 4px}
+.variants li.in-cart{border-color:rgba(201,169,106,.48);background:rgba(201,169,106,.11)}
+.variants li.in-cart>.price{display:none}
+@media(hover:hover){.oc-add:hover{background:rgba(201,169,106,.2)!important}.oc-step button:hover{background:rgba(201,169,106,.22)}}
+
+/* ---- floating cart bar (sits on top of the existing orderbar) ---------- */
+.cartbar{position:fixed;inset-inline:12px;inset-block-end:calc(78px + env(safe-area-inset-bottom));z-index:5;margin-inline:auto;max-inline-size:520px;display:flex;align-items:center;gap:9px;inline-size:auto;min-block-size:54px;padding:7px 8px 7px 14px;border:1px solid var(--wa-line);border-radius:3px;background:linear-gradient(180deg,var(--wa-hi),var(--wa-lo));color:#f3fbf6;cursor:pointer;text-align:start;box-shadow:0 12px 30px rgba(0,0,0,.5);transform-origin:50% 100%;animation:cbIn .2s ease}
+.cartbar[hidden]{display:none}
+@keyframes cbIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.cb-badge{flex:none;display:grid;place-items:center;min-inline-size:30px;block-size:30px;padding-inline:7px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--wa-line);font:700 14px/1 Almarai,Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+.cb-label{flex:1;min-inline-size:0;font-size:12px;letter-spacing:.01em;color:#d8f2e3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-total{flex:none;font:700 15px/1 Almarai,Tahoma,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb-total b{font:700 19px/1 Amiri,serif}
+.cb-total .cur{font-size:11px;opacity:.8;font-weight:400}
+.cb-go{flex:none;display:inline-flex;align-items:center;gap:4px;min-block-size:38px;padding-inline:12px;border-radius:2px;background:rgba(255,255,255,.14);border:1px solid var(--wa-line);font-size:11.5px;font-weight:700;white-space:nowrap}
+body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
+
+/* ---- checkout sheet --------------------------------------------------- */
+.sheet-wrap{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none}
+.veil{position:absolute;inset:0;background:rgba(4,12,9,.7)}
+.sheet{position:relative;inline-size:100%;max-inline-size:520px;max-block-size:90vh;max-block-size:90dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#13291f,#0b1a16 62%);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;box-shadow:0 -18px 44px rgba(0,0,0,.6);animation:shIn .24s cubic-bezier(.2,.8,.3,1);outline:none}
+@keyframes shIn{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{flex:none;display:flex;align-items:center;gap:8px;padding:14px 16px 12px;border-block-end:1px solid var(--line-soft)}
+.sheet-title{flex:1;font:700 24px/1.2 Amiri,serif;color:var(--cream)}
+.sheet-x,.sheet-back{flex:none;display:grid;place-items:center;inline-size:38px;block-size:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--cream-2);font-size:15px;line-height:1;cursor:pointer}
+.sheet-back{font-size:19px}
+.sheet-back[hidden]{display:none}
+.sheet-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.step[hidden]{display:none}
+
+/* cart lines */
+.cart-list{display:grid;gap:2px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding-block:11px;border-block-end:1px solid var(--line-soft)}
+.cl:last-child{border-block-end:0}
+.cl-main{min-inline-size:0}
+.cl-name{display:block;font-weight:700;font-size:14px;line-height:1.5;color:var(--cream)}
+.cl-size{display:inline-block;margin-block-start:3px;font-size:10.5px;color:var(--muted);border:1px solid rgba(201,169,106,.24);border-radius:2px;padding:1px 6px}
+.cl-line{font:700 15px/1.2 Amiri,serif;color:var(--gold-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-ctl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cl-unit{font-size:11px;color:var(--muted)}
+.cart-empty{text-align:center;padding-block:26px 18px;color:var(--cream-2)}
+.cart-empty-sub{font-size:11.5px;color:var(--muted);margin-block-start:4px}
+
+/* totals */
+.totals{margin-block:12px 0;padding:12px 13px;border:1px solid var(--line);border-radius:3px;background:rgba(201,169,106,.05)}
+.t-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--cream-2);padding-block:3px}
+.t-row b{font:700 15px/1.3 Amiri,serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.t-row.t-delivery[hidden]{display:none}
+.t-grand{margin-block-start:6px;padding-block-start:8px;border-block-start:1px solid var(--line)}
+.t-grand span{font-weight:700;color:var(--cream);font-size:13px}
+.t-grand b{font-size:22px;color:var(--gold-2)}
+.t-note{margin-block-start:7px;font-size:10.5px;color:var(--muted);line-height:1.7}
+
+/* buttons */
+.btn-primary,.btn-send{display:flex;align-items:center;justify-content:center;gap:8px;inline-size:100%;min-block-size:52px;margin-block-start:14px;border:0;border-radius:3px;font-size:14px;font-weight:700;letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,opacity .14s ease}
+.btn-primary{background:linear-gradient(180deg,#dfc48d,#bf9c58);color:#20160c;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-send{background:linear-gradient(180deg,var(--wa-hi),var(--wa-lo));color:#f3fbf6;border:1px solid var(--wa-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.btn-primary:active,.btn-send:active{transform:scale(.99)}
+.btn-send[disabled]{opacity:.45;cursor:default}
+.btn-quiet{display:block;inline-size:100%;min-block-size:44px;margin-block-start:8px;border:0;background:transparent;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* form */
+.form-sum{margin-block-end:12px;padding:9px 12px;border:1px dashed var(--line);border-radius:3px;font-size:11.5px;color:var(--cream-2)}
+.form-sum b{color:var(--gold-2);font-family:Amiri,serif;font-size:15px}
+.field{margin-block-end:13px}
+.field label{display:block;margin-block-end:6px;font-size:12px;font-weight:700;color:var(--cream-2);letter-spacing:.01em}
+.field .opt{font-weight:400;color:var(--muted)}
+.field input,.field textarea{display:block;inline-size:100%;min-block-size:50px;padding:13px 13px;border:1px solid var(--line);border-radius:3px;background:#0c1f18;color:var(--cream);font:400 16px/1.5 Almarai,Tahoma,sans-serif;-webkit-appearance:none;appearance:none}
+.field textarea{min-block-size:64px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#6f6858}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.field.bad input,.field.bad textarea{border-color:#c25a4a}
+.err{margin-block-start:5px;font-size:11px;color:#e08b7c}
+.err[hidden]{display:none}
+.send-hint{margin-block-start:8px;text-align:center;font-size:11px;color:var(--muted)}
+.send-hint[hidden]{display:none}
+
+/* done */
+.done{text-align:center;padding-block:6px 4px}
+.done-mark{display:grid;place-items:center;inline-size:56px;block-size:56px;margin:6px auto 12px;border-radius:50%;border:1px solid var(--line);background:rgba(201,169,106,.12);color:var(--gold-2);font-size:26px;line-height:1}
+.done h3{font:700 22px/1.3 Amiri,serif;color:var(--cream)}
+.done p{margin-block:8px 0;font-size:12px;color:var(--cream-2);line-height:1.8}
+.done a.btn-send{text-decoration:none}
+.msg-preview{margin-block-start:14px;padding:12px;border:1px solid var(--line-soft);border-radius:3px;background:rgba(0,0,0,.28);color:var(--cream-2);font:400 12px/1.85 Almarai,Tahoma,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;direction:rtl;max-block-size:34vh;overflow:auto}
+
+@media(max-width:360px){
+  .cartbar{inset-inline:7px;padding-inline:10px 6px;gap:6px}
+  .cb-label{display:none}
+  .cb-go{padding-inline:9px}
+  .sheet-body{padding-inline:12px}
+}
+@media(min-width:900px){
+  .cartbar{inset-inline:0;max-inline-size:560px}
+  .sheet{max-inline-size:560px;border-radius:10px 10px 0 0}
+  .oc-add{inline-size:32px;block-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cartbar,.sheet{animation:none}
+}
+
+/* ---- delivery range / note bits (index-v2) ---------------------------- */
+.cb-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:1px 3px;line-height:1.05}
+.cb-note{flex-basis:100%;text-align:end;font-size:9px;font-weight:400;color:#bfe6cf;letter-spacing:.02em}
+.t-delivery span{display:inline-flex;align-items:baseline;gap:6px}
+.t-sub{font-style:normal;font-size:9.5px;color:var(--muted);letter-spacing:.01em}
+.t-delivery b{font-size:14px;color:var(--gold-2)}
+.t-range{font-family:Amiri,serif;font-size:16px}
+.t-grand b{text-align:end;line-height:1.2}
+.done-sub{font-size:11.5px;color:var(--muted);margin-block-start:10px}
+@media(max-width:360px){.cb-note{display:none}}
+/* stepper reads − n + left-to-right (RTL-safe) */
+.oc-step{flex-direction:row-reverse}
+/* base look for steppers outside .oc (cart sheet lines) */
+.oc-step button{border:0;background:transparent;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">انتقل للمنيو</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="ico-wa" viewBox="0 0 24 24"><path d="M20.6 11.9a8.5 8.5 0 0 1-12.7 7.4l-4.5 1.2 1.2-4.4a8.5 8.5 0 1 1 16-4.2Z"/><path d="M9.5 8.4c-.4-.8-1.2-.5-1.6.1-1.3 1.7 1.2 5.7 4.7 7 1.9.7 3.2.1 3.5-.9.2-.5 0-.8-.5-1.1l-1.7-.8c-.4-.2-.7.1-1.1.7-.2.3-.6.2-1-.1a8.5 8.5 0 0 1-2.3-2.4c-.2-.4 0-.6.3-.9.4-.3.1-.8-.3-1.6Z" fill="currentColor" stroke="none"/></symbol><symbol id="ico-phone" viewBox="0 0 24 24"><path d="m8 3 2.3 4.8-2.2 2a14 14 0 0 0 6.1 6.1l2-2.2L21 16v3c0 1.2-.9 2-2 2C10.2 21 3 13.8 3 5c0-1.1.8-2 2-2h3Z"/></symbol><symbol id="ico-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 10.3-8 10.3S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 4v15m-5-5 5 5 5-5"/></symbol><symbol id="ico-left" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></symbol><symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.7l3.1 1.8"/></symbol></svg>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="#top" aria-label="مطعم روستيكا، أول الصفحة"><span class="brand-seal"><img src="assets/rostika-logo.webp" width="52" height="38" alt=""></span><span class="brand-name">مطعم روستيكا</span></a>
+<a class="mast-link" href="#visit"><svg><use href="#ico-pin"/></svg> المنصورة</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-inner">
+<div class="hero-copy">
+
+<p class="kicker"><span aria-hidden="true"></span> مطعم روستيكا · المنصورة <span aria-hidden="true"></span></p>
+<h1>فطير شرقي.<br><em>كريب وبيتزا وحلو.</em></h1>
+<p class="lede">من الفطير الشرقي للكريب والبيتزا والحلو. الأسعار كلها من منيو المطعم.</p>
+<div class="hero-cta"><a class="btn-gold" href="#menu">شوف المنيو <svg><use href="#ico-down"/></svg></a><span class="hours"><svg><use href="#ico-clock"/></svg> مفتوح 24 ساعة</span></div>
+</div>
+<figure class="hero-photo"><span class="photo-frame"><img src="assets/food-560.webp" srcset="assets/food-560.webp 560w, assets/food-900.webp 900w" sizes="(min-width: 900px) 520px, calc(100vw - 56px)" width="900" height="859" fetchpriority="high" alt="فطير شرقي وبيتزا وكريب من صورة مطعم روستيكا"></span></figure>
+
+</div></section>
+<section id="menu" class="menu wrap" aria-labelledby="menu-title">
+<header class="menu-head"><p class="eyebrow">قائمة الأكل</p><h2 id="menu-title">المنيو</h2><p class="menu-meta"><strong>107 صنف</strong><span aria-hidden="true">·</span>10 أقسام<span aria-hidden="true">·</span>الأسعار بالجنيه المصري</p></header>
+<div class="menu-nav" aria-label="تنقل بين الأقسام"><nav class="chips" aria-label="أقسام المنيو"><a class="chip" href="#feteer-hadk" aria-current="true" aria-label="فطائر روستيكا حادق">فطائر روستيكا حادق</a>
+<a class="chip" href="#feteer-helw" aria-label="فطائر روستيكا حلو">فطائر روستيكا حلو</a>
+<a class="chip" href="#meshaltet" aria-label="فطير مشلتت">فطير مشلتت</a>
+<a class="chip" href="#crepe" aria-label="روستيكا كريب">روستيكا كريب</a>
+<a class="chip" href="#crepe-sweet" aria-label="روستيكا كريب حلو">روستيكا كريب حلو</a>
+<a class="chip" href="#pizza" aria-label="روستيكا بيتزا">روستيكا بيتزا</a>
+<a class="chip" href="#pasta" aria-label="روستيكا مكرونات">روستيكا مكرونات</a>
+<a class="chip" href="#meals" aria-label="روستيكا وجبات">روستيكا وجبات</a>
+<a class="chip" href="#grill" aria-label="روستيكا مشويات">روستيكا مشويات</a>
+<a class="chip" href="#sides" aria-label="روستيكا مقبلات">روستيكا مقبلات</a></nav><div class="chip-controls" hidden><button class="chip-prev" type="button" aria-label="الأقسام السابقة"><svg><use href="#ico-left"/></svg></button><button class="chip-next" type="button" aria-label="الأقسام التالية"><svg><use href="#ico-left"/></svg></button></div></div>
+<div class="categories"><section class="menu-category" id="feteer-hadk" aria-labelledby="feteer-hadk-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠١</span><h3 id="feteer-hadk-title">فطائر روستيكا حادق</h3><span class="category-tally">19 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">فطيرة روستيكا</span></div><p class="dish-desc">ربع مشكل لحوم + ربع مشكل فراخ + ربع مشكل جبن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">400</bdi></li><li><span>وسط</span><bdi class="price">300</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة مشكل جبن</span></div><p class="dish-desc">رومي + موزاريلا + كيري + شيدر + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">175</bdi></li><li><span>صغير</span><bdi class="price">120</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة كيري</span></div><p class="dish-desc">موزاريلا + رومي + كيري + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">180</bdi></li><li><span>صغير</span><bdi class="price">120</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة رومي</span></div><p class="dish-desc">موزاريلا + رومي + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">170</bdi></li><li><span>وسط</span><bdi class="price">120</bdi></li><li><span>صغير</span><bdi class="price">90</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة السجق بلدي</span></div><p class="dish-desc">موزاريلا + سجق بلدي + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">175</bdi></li><li><span>صغير</span><bdi class="price">125</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة اللحم مفروم</span></div><p class="dish-desc">موزاريلا + مفروم + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">185</bdi></li><li><span>صغير</span><bdi class="price">125</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة السوسيس</span></div><p class="dish-desc">موزاريلا + سوسيس + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">190</bdi></li><li><span>وسط</span><bdi class="price">145</bdi></li><li><span>صغير</span><bdi class="price">90</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة البسطرمة</span></div><p class="dish-desc">موزاريلا + بسطرمة + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">260</bdi></li><li><span>وسط</span><bdi class="price">180</bdi></li><li><span>صغير</span><bdi class="price">130</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة شيش طاووق</span></div><p class="dish-desc">موزاريلا + شيش + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">270</bdi></li><li><span>وسط</span><bdi class="price">185</bdi></li><li><span>صغير</span><bdi class="price">130</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة كرانشي</span></div><p class="dish-desc">ستربس + رومي مدخن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">300</bdi></li><li><span>وسط</span><bdi class="price">205</bdi></li><li><span>صغير</span><bdi class="price">140</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة استانلي</span></div><p class="dish-desc">سجق + بسطرمة + كيري</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">300</bdi></li><li><span>وسط</span><bdi class="price">195</bdi></li><li><span>صغير</span><bdi class="price">140</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة مشكل لحوم</span></div><p class="dish-desc">سجق + بسطرمة + مفروم</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">340</bdi></li><li><span>وسط</span><bdi class="price">230</bdi></li><li><span>صغير</span><bdi class="price">170</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة جمبري بلدي</span></div><p class="dish-desc">موزاريلا + جمبري + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">400</bdi></li><li><span>وسط</span><bdi class="price">300</bdi></li><li><span>صغير</span><bdi class="price">200</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة تونة</span></div><p class="dish-desc">موزاريلا + تونة + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">270</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li><li><span>صغير</span><bdi class="price">130</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة سي فود</span></div><p class="dish-desc">جمبري + كابوريا + مشروم</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">400</bdi></li><li><span>وسط</span><bdi class="price">300</bdi></li><li><span>صغير</span><bdi class="price">200</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة سي رانش</span></div><p class="dish-desc">جمبري + كابوريا + مشروم + رانش</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">420</bdi></li><li><span>وسط</span><bdi class="price">320</bdi></li><li><span>صغير</span><bdi class="price">210</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة تشيكن رانش</span></div><p class="dish-desc">موزاريلا + شيش + خضار + رانش</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">320</bdi></li><li><span>وسط</span><bdi class="price">215</bdi></li><li><span>صغير</span><bdi class="price">150</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة فراخ</span></div><p class="dish-desc">موزاريلا + صدور فراخ متبلة + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">270</bdi></li><li><span>وسط</span><bdi class="price">190</bdi></li><li><span>صغير</span><bdi class="price">135</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة مشكل فراخ</span></div><p class="dish-desc">ستربس + شيش + رومي مدخن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">290</bdi></li><li><span>وسط</span><bdi class="price">210</bdi></li><li><span>صغير</span><bdi class="price">140</bdi></li></ul></li></ul></section>
+<section class="menu-category" id="feteer-helw" aria-labelledby="feteer-helw-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٢</span><h3 id="feteer-helw-title">فطائر روستيكا حلو</h3><span class="category-tally">9 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">فطيرة الشيكولاته</span></div><p class="dish-desc">كاستر + لبن + شوكولاتة + مكسرات + موز</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">280</bdi></li><li><span>وسط</span><bdi class="price">180</bdi></li><li><span>صغير</span><bdi class="price">125</bdi></li><li><span>ميني</span><bdi class="price">90</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة اللوتس</span></div><p class="dish-desc">كاستر + لبن + لوتس</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">260</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li><li><span>صغير</span><bdi class="price">115</bdi></li><li><span>ميني</span><bdi class="price">80</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة قشطة وعسل</span></div><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">200</bdi></li><li><span>وسط</span><bdi class="price">120</bdi></li><li><span>صغير</span><bdi class="price">85</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة ملوكي</span></div><p class="dish-desc">كاستر + لبن + زبيب + جوز هند + عسل</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">165</bdi></li><li><span>وسط</span><bdi class="price">110</bdi></li><li><span>صغير</span><bdi class="price">75</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة البلح</span></div><p class="dish-desc">كاستر + لبن + بلح + عسل</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">150</bdi></li><li><span>وسط</span><bdi class="price">110</bdi></li><li><span>صغير</span><bdi class="price">75</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة السكر</span></div><p class="dish-desc">سمنة + سكر + لبن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">80</bdi></li><li><span>وسط</span><bdi class="price">60</bdi></li><li><span>صغير</span><bdi class="price">35</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة الكاستر</span></div><p class="dish-desc">كاستر + سكر + لبن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">85</bdi></li><li><span>وسط</span><bdi class="price">65</bdi></li><li><span>صغير</span><bdi class="price">40</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة البلاك فروست</span></div><p class="dish-desc">كاستر + جوز هند + لبن + شوكولاتة + فاكهة موسمية</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">300</bdi></li><li><span>وسط</span><bdi class="price">190</bdi></li><li><span>صغير</span><bdi class="price">130</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطيرة قرفة</span></div><p class="dish-desc">كاستر + قرفة + لبن + عسل</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">90</bdi></li><li><span>وسط</span><bdi class="price">65</bdi></li><li><span>صغير</span><bdi class="price">45</bdi></li></ul></li></ul></section>
+<section class="menu-category" id="meshaltet" aria-labelledby="meshaltet-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٣</span><h3 id="meshaltet-title">فطير مشلتت</h3><span class="category-tally">2 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">فطير مشلتت فلاحي سادة</span></div><p class="dish-desc">بالسمن البلدي سادة</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">210</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">فطير مشلتت فلاحي بالبلح</span></div><p class="dish-desc">بالسمن البلدي بالبلح</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">200</bdi></li></ul></li></ul></section>
+<section class="menu-category" id="crepe" aria-labelledby="crepe-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٤</span><h3 id="crepe-title">روستيكا كريب</h3><span class="category-tally">20 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">كريب روستيكا</span><span class="leader" aria-hidden="true"></span><bdi class="price">130</bdi></div><p class="dish-desc">موزاريلا + رومي + بانيه + ستربس + صدور فراخ متبلة</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب كرانشي</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + رومي مدخن</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب زنجر</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + بيبروني</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب كوردن بلو</span><span class="leader" aria-hidden="true"></span><bdi class="price">115</bdi></div><p class="dish-desc">موزاريلا + رومي + كوردن بلو</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب كريبسي</span><span class="leader" aria-hidden="true"></span><bdi class="price">65</bdi></div><p class="dish-desc">موزاريلا + رومي + بانيه</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب شيش طاووق</span><span class="leader" aria-hidden="true"></span><bdi class="price">115</bdi></div><p class="dish-desc">موزاريلا + رومي + شيش</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب رانشي كرانشي</span><span class="leader" aria-hidden="true"></span><bdi class="price">125</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + رومي مدخن + رانش</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب مشكل فراخ</span><span class="leader" aria-hidden="true"></span><bdi class="price">125</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + بانيه + شيش + رومي مدخن</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب فرايداي</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + شيش + مشروم</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب سوبر بويكا</span><span class="leader" aria-hidden="true"></span><bdi class="price">135</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + كريبسي + موردن بلو + شيدر</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب سوبر تشيكن</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + ستربس + شيش + رومي مدخن</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب سموكي</span><span class="leader" aria-hidden="true"></span><bdi class="price">130</bdi></div><p class="dish-desc">موزاريلا + رومي + شيش + كريبسي + بسطرمة + كيري</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب فاهيتا فراخ</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + صدور فراخ متبلة + مشروم</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب فولكانو</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + شيش + كوردن بلو + سوسيس</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب مشكل جبن</span><span class="leader" aria-hidden="true"></span><bdi class="price">85</bdi></div><p class="dish-desc">موزاريلا + رومي + كيري + شيدر</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب مشكل لحوم</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">موزاريلا + رومي + كفتة + بوجر + سوسيس</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب كومبو لحوم</span><span class="leader" aria-hidden="true"></span><bdi class="price">125</bdi></div><p class="dish-desc">موزاريلا + رومي + كفتة + بوجر + سوسيس + بسطرمة</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب كفتة</span><span class="leader" aria-hidden="true"></span><bdi class="price">100</bdi></div><p class="dish-desc">موزاريلا + رومي + كفتة</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب سي فود</span><span class="leader" aria-hidden="true"></span><bdi class="price">190</bdi></div><p class="dish-desc">موزاريلا + رومي + جمبري + كابوريا + مشروم</p></li><li class="menu-row"><div class="row-main"><span class="dish">كريب جمبري بانيه</span><span class="leader" aria-hidden="true"></span><bdi class="price">180</bdi></div><p class="dish-desc">موزاريلا + رومي + جمبري بانيه</p></li></ul></section>
+<section class="menu-category" id="crepe-sweet" aria-labelledby="crepe-sweet-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٥</span><h3 id="crepe-sweet-title">روستيكا كريب حلو</h3><span class="category-tally">4 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">كريب شيكولاته</span><span class="leader" aria-hidden="true"></span><bdi class="price">80</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">كريب شيكولاته مكسرات</span><span class="leader" aria-hidden="true"></span><bdi class="price">95</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">كريب شيكولاته موز</span><span class="leader" aria-hidden="true"></span><bdi class="price">85</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">كريب بلح بالقشطة</span><span class="leader" aria-hidden="true"></span><bdi class="price">70</bdi></div></li></ul></section>
+<section class="menu-category" id="pizza" aria-labelledby="pizza-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٦</span><h3 id="pizza-title">روستيكا بيتزا</h3><span class="category-tally">19 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">بيتزا روستيكا</span></div><p class="dish-desc">ربع مشكل لحوم + ربع مشكل فراخ + ربع مشكل جبن</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">350</bdi></li><li><span>وسط</span><bdi class="price">270</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا سوبر سوبريم</span></div><p class="dish-desc">موزاريلا + روزبيف + بسطرمة + مشروم + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">250</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li><li><span>صغير</span><bdi class="price">110</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا مشكل فراخ</span></div><p class="dish-desc">موزاريلا + ستربس + شيش + رومي مدخن + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">230</bdi></li><li><span>وسط</span><bdi class="price">165</bdi></li><li><span>صغير</span><bdi class="price">115</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا سوبر سموكد</span></div><p class="dish-desc">موزاريلا + بسطرمة + رومي مدخن + بيبروني + كيري</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">240</bdi></li><li><span>وسط</span><bdi class="price">175</bdi></li><li><span>صغير</span><bdi class="price">115</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا فورماجيو</span></div><p class="dish-desc">شيدر + كيري + رومي + موزاريلا</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">210</bdi></li><li><span>وسط</span><bdi class="price">140</bdi></li><li><span>صغير</span><bdi class="price">100</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا مشكل لحوم</span></div><p class="dish-desc">موزاريلا + سجق + بسطرمة + مفروم + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">270</bdi></li><li><span>وسط</span><bdi class="price">200</bdi></li><li><span>صغير</span><bdi class="price">135</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا بويكا</span></div><p class="dish-desc">موزاريلا + ستربس + كريبسي + كوردن بلو + رومي</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">220</bdi></li><li><span>وسط</span><bdi class="price">150</bdi></li><li><span>صغير</span><bdi class="price">100</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا سي رانش</span></div><p class="dish-desc">موزاريلا + جمبري + كابوريا + مشروم + رانش</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">400</bdi></li><li><span>وسط</span><bdi class="price">290</bdi></li><li><span>صغير</span><bdi class="price">180</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا سي فود</span></div><p class="dish-desc">موزاريلا + جمبري + كابوريا + مشروم + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">390</bdi></li><li><span>وسط</span><bdi class="price">280</bdi></li><li><span>صغير</span><bdi class="price">170</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا جمبري</span></div><p class="dish-desc">موزاريلا + جمبري + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">380</bdi></li><li><span>وسط</span><bdi class="price">280</bdi></li><li><span>صغير</span><bdi class="price">180</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا تشيكن BBQ</span></div><p class="dish-desc">موزاريلا + صدور فراخ متبلة + صوص بار بيكيو</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">225</bdi></li><li><span>وسط</span><bdi class="price">160</bdi></li><li><span>صغير</span><bdi class="price">100</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا تشيكن بافلو</span></div><p class="dish-desc">موزاريلا + شيش + صوص بافلو</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">230</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li><li><span>صغير</span><bdi class="price">110</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا كرانشي</span></div><p class="dish-desc">موزاريلا + ستربس + رومي مدخن + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">240</bdi></li><li><span>وسط</span><bdi class="price">165</bdi></li><li><span>صغير</span><bdi class="price">115</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا تشيكن رانش</span></div><p class="dish-desc">موزاريلا + فراخ + رانش</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">240</bdi></li><li><span>وسط</span><bdi class="price">170</bdi></li><li><span>صغير</span><bdi class="price">110</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا شيش</span></div><p class="dish-desc">موزاريلا + شيش + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">230</bdi></li><li><span>وسط</span><bdi class="price">160</bdi></li><li><span>صغير</span><bdi class="price">105</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا بسطرمة</span></div><p class="dish-desc">موزاريلا + بسطرمة + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">200</bdi></li><li><span>وسط</span><bdi class="price">150</bdi></li><li><span>صغير</span><bdi class="price">100</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا سجق</span></div><p class="dish-desc">موزاريلا + سجق + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">205</bdi></li><li><span>وسط</span><bdi class="price">150</bdi></li><li><span>صغير</span><bdi class="price">100</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا بافلو برجر</span></div><p class="dish-desc">موزاريلا + برجر + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">235</bdi></li><li><span>وسط</span><bdi class="price">160</bdi></li><li><span>صغير</span><bdi class="price">110</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">بيتزا مارجريتا</span></div><p class="dish-desc">رومي + موزاريلا + خضار</p><ul class="variants" aria-label="سعر كل حجم"><li><span>كبير</span><bdi class="price">140</bdi></li><li><span>وسط</span><bdi class="price">95</bdi></li><li><span>صغير</span><bdi class="price">65</bdi></li></ul></li></ul></section>
+<section class="menu-category" id="pasta" aria-labelledby="pasta-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٧</span><h3 id="pasta-title">روستيكا مكرونات</h3><span class="category-tally">12 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">مكرونة سموكي</span><span class="leader" aria-hidden="true"></span><bdi class="price">160</bdi></div><p class="dish-desc">ستربس + شيش + بيبروني + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة بشاميل</span><span class="leader" aria-hidden="true"></span><bdi class="price">120</bdi></div><p class="dish-desc">مفروم + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة مشكل جبن</span><span class="leader" aria-hidden="true"></span><bdi class="price">115</bdi></div><p class="dish-desc">كيري + شيدر + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة سوسيس</span><span class="leader" aria-hidden="true"></span><bdi class="price">110</bdi></div><p class="dish-desc">سوسيس + صوص أحمر + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة تشيكن الفريدو</span><span class="leader" aria-hidden="true"></span><bdi class="price">160</bdi></div><p class="dish-desc">شيش + مشروم + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">نجرسكو فراخ</span><span class="leader" aria-hidden="true"></span><bdi class="price">160</bdi></div><p class="dish-desc">صدور فراخ متبلة + مشروم + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة ميكس فراخ</span><span class="leader" aria-hidden="true"></span><bdi class="price">160</bdi></div><p class="dish-desc">ستربس + شيش + رومي مدخن + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة تشيكن فجيتريان</span><span class="leader" aria-hidden="true"></span><bdi class="price">150</bdi></div><p class="dish-desc">شيش + خضار + صوص احمر + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة ميكس لحوم</span><span class="leader" aria-hidden="true"></span><bdi class="price">150</bdi></div><p class="dish-desc">سجق + بسطرمة + مفروم + صوص أحمر + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة جمبري</span><span class="leader" aria-hidden="true"></span><bdi class="price">260</bdi></div><p class="dish-desc">جمبري + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة سي فود</span><span class="leader" aria-hidden="true"></span><bdi class="price">270</bdi></div><p class="dish-desc">جمبري + صوص ابيض + بشاميل + موزاريلا</p></li><li class="menu-row"><div class="row-main"><span class="dish">مكرونة تونة</span><span class="leader" aria-hidden="true"></span><bdi class="price">140</bdi></div><p class="dish-desc">تونة + صوص أحمر + موزاريلا</p></li></ul></section>
+<section class="menu-category" id="meals" aria-labelledby="meals-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٨</span><h3 id="meals-title">روستيكا وجبات</h3><span class="category-tally">12 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">وجبة ميكس جريل</span><span class="leader" aria-hidden="true"></span><bdi class="price">230</bdi></div><p class="dish-desc">ربع فرخة + كفتة + شيش</p></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة فراخ وكفته</span><span class="leader" aria-hidden="true"></span><bdi class="price">185</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة ربع فرخة صدر</span><span class="leader" aria-hidden="true"></span><bdi class="price">140</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة ربع فرخة ورك</span><span class="leader" aria-hidden="true"></span><bdi class="price">130</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة كفتة</span><span class="leader" aria-hidden="true"></span><bdi class="price">160</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة شيش طاووق</span><span class="leader" aria-hidden="true"></span><bdi class="price">170</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة ميكس ناجيتس</span><span class="leader" aria-hidden="true"></span><bdi class="price">150</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة استربس</span><span class="leader" aria-hidden="true"></span><bdi class="price">140</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة كوردون بلو</span><span class="leader" aria-hidden="true"></span><bdi class="price">150</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة بانيه</span><span class="leader" aria-hidden="true"></span><bdi class="price">90</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة الجمبري</span><span class="leader" aria-hidden="true"></span><bdi class="price">280</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">وجبة تكا نص</span><span class="leader" aria-hidden="true"></span><bdi class="price">250</bdi></div></li></ul></section>
+<section class="menu-category" id="grill" aria-labelledby="grill-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">٠٩</span><h3 id="grill-title">روستيكا مشويات</h3><span class="category-tally">3 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">فرخة مشويه</span></div><ul class="variants" aria-label="سعر كل حجم"><li><span>كامل</span><bdi class="price">440</bdi></li><li><span>نص</span><bdi class="price">220</bdi></li><li><span>ربع</span><bdi class="price">110</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">شيش طاووق</span></div><ul class="variants" aria-label="سعر كل حجم"><li><span>كامل</span><bdi class="price">450</bdi></li><li><span>نص</span><bdi class="price">225</bdi></li><li><span>ربع</span><bdi class="price">130</bdi></li></ul></li><li class="menu-row"><div class="row-main"><span class="dish">كفتة على الفحم</span></div><ul class="variants" aria-label="سعر كل حجم"><li><span>كامل</span><bdi class="price">450</bdi></li><li><span>نص</span><bdi class="price">230</bdi></li><li><span>ربع</span><bdi class="price">130</bdi></li></ul></li></ul></section>
+<section class="menu-category" id="sides" aria-labelledby="sides-title" tabindex="-1"><header class="category-head"><span class="category-no" aria-hidden="true">١٠</span><h3 id="sides-title">روستيكا مقبلات</h3><span class="category-tally">7 صنف</span></header><ul class="items"><li class="menu-row"><div class="row-main"><span class="dish">بطاطس فارم</span><span class="leader" aria-hidden="true"></span><bdi class="price">35</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">بطاطس فرسكس</span><span class="leader" aria-hidden="true"></span><bdi class="price">45</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">ثومية</span><span class="leader" aria-hidden="true"></span><bdi class="price">30</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">عيش</span><span class="leader" aria-hidden="true"></span><bdi class="price">10</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">سلطه خضراء</span><span class="leader" aria-hidden="true"></span><bdi class="price">15</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">كولو سلو</span><span class="leader" aria-hidden="true"></span><bdi class="price">30</bdi></div></li><li class="menu-row"><div class="row-main"><span class="dish">مخلل</span><span class="leader" aria-hidden="true"></span><bdi class="price">10</bdi></div></li></ul></section></div>
+</section>
+<section id="visit" class="visit wrap" aria-labelledby="visit-title"><div class="visit-inner"><p class="eyebrow">هتلاقينا في المنصورة</p><h2 id="visit-title">العنوان والطلب</h2><address>المنصورة، شارع الجيش، جامع النصر، عمارة النبراوي</address><ul class="visit-details"><li><svg><use href="#ico-clock"/></svg><span>مفتوح <strong>24 ساعة</strong>، طول أيام الأسبوع</span></li><li><svg><use href="#ico-phone"/></svg><span>تليفون وواتساب <a href="tel:01025151919"><bdi>01025151919</bdi></a></span></li></ul><a class="map-cta" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9%D8%8C+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%AC%D9%8A%D8%B4%D8%8C+%D8%AC%D8%A7%D9%85%D8%B9+%D8%A7%D9%84%D9%86%D8%B5%D8%B1%D8%8C+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D9%86%D8%A8%D8%B1%D8%A7%D9%88%D9%8A" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-pin"/></svg> افتح الموقع على الخريطة</a></div></section>
+</main>
+<footer class="wrap footer"><strong>مطعم روستيكا · المنصورة</strong><p>الأسعار من منيو المطعم المطبوع · ديسمبر 2026</p></footer>
+<div class="orderbar" role="group" aria-label="الطلب والموقع"><a class="wa" href="https://wa.me/201025151919" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-wa"/></svg> اطلب واتساب</a><a class="call" href="tel:01025151919"><svg><use href="#ico-phone"/></svg> اتصال</a><a class="location" href="#visit"><svg><use href="#ico-pin"/></svg> الموقع</a></div>
+<script src="menu.js" defer></script>
+<!-- ===== ORDER FLOW (index-v2) : floating cart + checkout sheet ===== -->
+<button class="cartbar" id="cartbar" type="button" hidden aria-haspopup="dialog" aria-controls="sheetWrap">
+  <span class="cb-badge" aria-hidden="true"><b id="cbCount">0</b></span>
+  <span class="cb-label">في السلة</span>
+  <span class="cb-total"><b id="cbTotal">0</b> <span class="cur">ج.م</span><span class="cb-note">بدون التوصيل</span></span>
+  <span class="cb-go">اعرض الطلب <span aria-hidden="true">‹</span></span>
+</button>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="veil" id="sheetVeil"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <header class="sheet-head">
+      <button class="sheet-back" id="sheetBack" type="button" aria-label="رجوع للطلب" hidden><span aria-hidden="true">›</span></button>
+      <h2 class="sheet-title" id="sheetTitle">طلبك</h2>
+      <button class="sheet-x" id="sheetX" type="button" aria-label="اقفل"><span aria-hidden="true">✕</span></button>
+    </header>
+    <div class="sheet-body">
+
+      <div class="step" id="stepCart">
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="cart-empty" id="cartEmpty" hidden>
+          <p>لسه مضفتش حاجة للسلة.</p>
+          <p class="cart-empty-sub">اقفل النافذة واختار من المنيو.</p>
+        </div>
+        <div class="totals">
+          <div class="t-row"><span>الطلبات</span><b id="tItems">0 ج.م</b></div>
+          <div class="t-row t-delivery" id="tDeliveryRow"><span>التوصيل<em class="t-sub" id="tDeliveryNote"></em></span><b id="tDelivery">30 – 35 ج.م</b></div>
+          <div class="t-row t-grand"><span>الإجمالي</span><b id="tGrand">0 ج.م</b></div>
+          <p class="t-note" id="tNote">التوصيل 30–35 ج.م حسب المنطقة، بيتحدد مع المطعم.</p>
+        </div>
+        <button class="btn-primary" id="toForm" type="button">كمّل بيانات التوصيل</button>
+        <button class="btn-quiet" id="clearCart" type="button">امسح الطلب</button>
+      </div>
+
+      <form class="step" id="stepForm" novalidate hidden>
+        <p class="form-sum" id="formSum"></p>
+        <div class="field">
+          <label for="fName">الاسم</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="اسمك" enterkeyhint="next">
+          <p class="err" id="eName" hidden>اكتب اسمك (حرفين على الأقل).</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">رقم الموبايل</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" enterkeyhint="next">
+          <p class="err" id="ePhone" hidden>اكتب رقم مصري صح: 11 رقم يبدأ بـ 01.</p>
+        </div>
+        <div class="field">
+          <label for="fAddr">العنوان</label>
+          <textarea id="fAddr" name="address" rows="2" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+          <p class="err" id="eAddr" hidden>اكتب العنوان بالتفصيل عشان الدليفري يوصلك.</p>
+        </div>
+        <div class="field">
+          <label for="fNotes">ملاحظات <span class="opt">(اختياري)</span></label>
+          <textarea id="fNotes" name="notes" rows="2" placeholder="مثلاً: بدون بصل، كاتشب زيادة"></textarea>
+        </div>
+        <button class="btn-send" id="sendWa" type="submit" disabled>ابعت الطلب على واتساب</button>
+        <p class="send-hint" id="sendHint">كمّل الاسم والموبايل والعنوان الأول.</p>
+      </form>
+
+      <div class="step done" id="stepDone" hidden>
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h3>الطلب جاهز للإرسال</h3>
+        <p>فاتحينلك واتساب المطعم بالطلب. دوس <strong>إرسال</strong> في المحادثة عشان الطلب يوصل.</p>
+        <p class="done-sub">واتساب مفتحش؟ اضغط الزرار ده.</p>
+        <a class="btn-send" id="waLink" href="#" target="_blank" rel="noopener noreferrer">افتح واتساب وابعت الطلب</a>
+        <pre class="msg-preview" id="msgPreview"></pre>
+        <button class="btn-quiet" id="newOrder" type="button">امسح الطلب وابدأ من جديد</button>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ===== ORDER FLOW (index-v2) : behaviour ===== -->
+<script>
+/* ==========================================================================
+   روستيكا — order flow (index-v2.html)
+   --------------------------------------------------------------------------
+   What this adds on top of the existing menu page:
+     · an add / quantity control on every one of the 107 menu items
+     · a floating cart bar (count + running total)
+     · a two-step checkout sheet: cart -> name / phone / address / notes
+     · localStorage persistence for the cart and the customer details
+     · a wa.me handoff that pre-fills a ready-to-cook Arabic order message
+   It reads the menu straight out of the existing markup, so the prices and
+   item names in the HTML stay the single source of truth.
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     CONFIG — this is the ONE place for a delivery fee and a minimum order.
+     Eslam has not given either yet, so both are 0 and the total is
+     items-only. When he confirms them, set the numbers here and they show
+     up in the cart total and in the WhatsApp message. Nothing else changes.
+     ====================================================================== */
+  const ORDER = {
+    whatsapp: '201025151919',   // restaurant WhatsApp (international format)
+    currency: 'ج.م',
+    cartKey: 'rostika.cart.v1',
+    custKey: 'rostika.customer.v1',
+    /* --------------------------------------------------------------------
+       DELIVERY — the single place to change delivery pricing.
+       Right now delivery is 30-35 EGP depending on the area, so it is NOT
+       folded into one number: the cart shows the items subtotal and the
+       WhatsApp message quotes the range.
+         · flat: 0  -> subtotal only, message quotes the 30-35 range
+         · flat: 35 -> that exact fee is added to every total and the message
+         · an area selector (pick zone -> fee) replaces `flat` here later,
+           by setting flat from the chosen zone. Nothing else needs editing.
+       -------------------------------------------------------------------- */
+    delivery: {
+      flat: 0,                  // <-- set a flat delivery fee in EGP here (0 = none set)
+      rangeMin: 30,             // <-- range shown until a fee/zones are set
+      rangeMax: 35,
+      rangeLabel: 'حسب المنطقة'
+    },
+    minimumOrder: 0             // <-- MINIMUM ORDER (EGP). 0 = not set yet.
+  };
+  /* ==================================================================== */
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const money = n => n.toLocaleString('en-US') + ' ' + ORDER.currency;
+  const countWord = n => n === 1 ? 'صنف' : (n === 2 ? 'صنفين' : (n <= 10 ? 'أصناف' : 'صنف'));
+
+  /* ---------- state ---------- */
+  let cart = [];              // [{key,name,size,price,qty}]
+  let catalog = new Map();    // key -> {name,size,price}
+
+  const load = (k, fallback) => {
+    try { const raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : fallback; }
+    catch (e) { return fallback; }
+  };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  cart = load(ORDER.cartKey, []);
+  if (!Array.isArray(cart)) cart = [];
+  cart = cart.filter(l => l && l.name && Number(l.price) >= 0 && Number(l.qty) > 0)
+             .map(l => ({ key: String(l.key || (l.name + '|' + (l.size || ''))), name: String(l.name),
+                          size: String(l.size || ''), price: Number(l.price), qty: Math.min(99, Math.floor(Number(l.qty))) }));
+
+  /* ---------- totals (delivery fee is applied here, in one spot) ---------- */
+  function totals() {
+    const items = cart.reduce((sum, l) => sum + l.price * l.qty, 0);
+    /* >>> DELIVERY FEE HOOK (calculation) — reads ORDER.delivery.flat <<< */
+    const d = ORDER.delivery;
+    const flat = d.flat > 0 ? d.flat : 0;
+    return {
+      items,
+      delivery: flat,               // only a real, configured fee is ever added
+      hasFlat: flat > 0,
+      rangeMin: d.rangeMin,
+      rangeMax: d.rangeMax,
+      rangeLabel: d.rangeLabel,
+      grand: items + flat           // == items while no flat fee is set
+    };
+  }
+
+  /* ---------- build the add controls from the menu markup ---------- */
+  function controlFor(item) {
+    const label = item.name + (item.size ? ' (' + item.size + ')' : '');
+    const el = document.createElement('span');
+    el.className = 'oc';
+    el.dataset.qty = '0';
+    el.dataset.key = item.key;
+    el.dataset.name = item.name;
+    el.dataset.size = item.size;
+    el.dataset.price = String(item.price);
+    el.innerHTML =
+      '<button type="button" class="oc-add" aria-label="أضف ' + esc(label) + ' للسلة"><span aria-hidden="true">+</span></button>' +
+      '<span class="oc-step">' +
+        '<button type="button" class="oc-minus" aria-label="قلل ' + esc(label) + '"><span aria-hidden="true">−</span></button>' +
+        '<b class="oc-qty" aria-hidden="true">1</b>' +
+        '<button type="button" class="oc-plus" aria-label="زود ' + esc(label) + '"><span aria-hidden="true">+</span></button>' +
+      '</span>';
+    return el;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function buildMenu() {
+    $$('.menu-row').forEach(row => {
+      const dish = $('.dish', row);
+      if (!dish) return;
+      const name = dish.textContent.trim();
+      const cat = row.closest('.menu-category');
+      const catName = cat ? ($('h3', cat) ? $('h3', cat).textContent.trim() : '') : '';
+      const variants = $$('.variants li', row);
+
+      if (variants.length) {
+        variants.forEach(li => {
+          const sizeEl = li.querySelector('span');
+          const priceEl = li.querySelector('.price');
+          const price = priceEl ? parseInt(priceEl.textContent.replace(/[^\d]/g, ''), 10) : 0;
+          if (!sizeEl || !price) return;
+          const item = { key: catName + '|' + name + '|' + sizeEl.textContent.trim(),
+                         name: name, size: sizeEl.textContent.trim(), price: price };
+          catalog.set(item.key, item);
+          li.appendChild(controlFor(item));
+        });
+      } else {
+        const priceEl = $('.row-main .price', row);
+        const price = priceEl ? parseInt(priceEl.textContent.replace(/[^\d]/g, ''), 10) : 0;
+        const holder = $('.row-main', row);
+        if (!priceEl || !price || !holder) return;
+        const item = { key: catName + '|' + name + '|', name: name, size: '', price: price };
+        catalog.set(item.key, item);
+        holder.appendChild(controlFor(item));
+      }
+    });
+  }
+
+  /* ---------- cart operations ---------- */
+  function qtyOf(key) {
+    const line = cart.find(l => l.key === key);
+    return line ? line.qty : 0;
+  }
+
+  function addItem(key) {
+    const item = catalog.get(key);
+    const line = cart.find(l => l.key === key);
+    if (line) {
+      line.qty = Math.min(99, line.qty + 1);
+    } else if (item) {
+      cart.push({ key: item.key, name: item.name, size: item.size, price: item.price, qty: 1 });
+    } else {
+      return;
+    }
+    commit();
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  }
+
+  function bump(key, delta) {
+    const line = cart.find(l => l.key === key);
+    if (!line) return;
+    line.qty += delta;
+    if (line.qty <= 0) cart = cart.filter(l => l.key !== key);
+    commit();
+  }
+
+  function commit() {
+    save(ORDER.cartKey, cart);
+    paintMenu();
+    paintCartBar();
+    paintSheet();
+  }
+
+  /* ---------- painting ---------- */
+  function paintMenu() {
+    $$('.oc').forEach(oc => {
+      const q = qtyOf(oc.dataset.key);
+      oc.dataset.qty = String(q);
+      const qEl = $('.oc-qty', oc);
+      if (qEl) qEl.textContent = String(q || 1);
+      const li = oc.closest('.variants li');
+      if (li) li.classList.toggle('in-cart', q > 0);
+    });
+  }
+
+  function paintCartBar() {
+    const t = totals();
+    const count = cart.reduce((n, l) => n + l.qty, 0);
+    const bar = $('#cartbar');
+    $('#cbCount').textContent = String(count);
+    $('#cbTotal').textContent = t.grand.toLocaleString('en-US');
+    bar.hidden = count === 0;
+    document.body.classList.toggle('has-cart', count > 0);
+  }
+
+  function paintSheet() {
+    const t = totals();
+    const list = $('#cartList');
+    list.innerHTML = '';
+    cart.forEach(line => {
+      const li = document.createElement('li');
+      li.className = 'cl';
+      li.dataset.key = line.key;
+      li.innerHTML =
+        '<div class="cl-main">' +
+          '<span class="cl-name">' + esc(line.name) + '</span>' +
+          (line.size ? '<span class="cl-size">' + esc(line.size) + '</span>' : '') +
+        '</div>' +
+        '<span class="cl-line">' + money(line.price * line.qty) + '</span>' +
+        '<div class="cl-ctl">' +
+          '<span class="cl-unit">' + money(line.price) + ' للحبة</span>' +
+          '<span class="oc-step" style="display:inline-flex">' +
+            '<button type="button" class="cl-minus" aria-label="قلل ' + esc(line.name) + '"><span aria-hidden="true">−</span></button>' +
+            '<b class="oc-qty">' + line.qty + '</b>' +
+            '<button type="button" class="cl-plus" aria-label="زود ' + esc(line.name) + '"><span aria-hidden="true">+</span></button>' +
+          '</span>' +
+        '</div>';
+      list.appendChild(li);
+    });
+    $('#cartEmpty').hidden = cart.length > 0;
+    $('#tItems').textContent = money(t.items);
+    $('#tDeliveryRow').hidden = false;
+    $('#tDelivery').innerHTML = t.hasFlat
+      ? esc(money(t.delivery))
+      : '<span class="t-range">' + t.rangeMin + ' – ' + t.rangeMax + ' ' + esc(ORDER.currency) + '</span>';
+    $('#tDeliveryNote').textContent = t.hasFlat ? '' : t.rangeLabel;
+    $('#tGrand').textContent = t.hasFlat ? money(t.grand) : money(t.items) + ' + التوصيل';
+    $('#tNote').textContent = t.hasFlat
+      ? 'الإجمالي شامل التوصيل.'
+      : 'التوصيل ' + t.rangeMin + '–' + t.rangeMax + ' ' + ORDER.currency + ' حسب المنطقة، بيتحدد مع المطعم.';
+    $('#toForm').disabled = cart.length === 0;
+    const count = cart.reduce((n, l) => n + l.qty, 0);
+    $('#formSum').innerHTML = '<b>' + count + '</b> ' + countWord(count) + ' · الإجمالي <b>' + esc(money(t.grand)) + '</b>';
+  }
+
+  /* ---------- sheet ---------- */
+  let lastFocus = null;
+
+  function showStep(name) {
+    $('#stepCart').hidden = name !== 'cart';
+    $('#stepForm').hidden = name !== 'form';
+    $('#stepDone').hidden = name !== 'done';
+    $('#sheetBack').hidden = name === 'cart';
+    $('#sheetTitle').textContent = name === 'form' ? 'بيانات التوصيل' : (name === 'done' ? 'الطلب' : 'طلبك');
+    const body = $('.sheet-body');
+    if (body) body.scrollTop = 0;
+  }
+
+  function openSheet(step) {
+    lastFocus = document.activeElement;
+    const wrap = $('#sheetWrap');
+    if (wrap.hidden) {
+      wrap.hidden = false;
+      document.body.style.overflow = 'hidden';
+      showStep(step || 'cart');
+      if (step === 'form') setTimeout(() => $('#fName').focus(), 60);
+      else setTimeout(() => $('#sheetX').focus(), 60);
+    } else {
+      showStep(step || 'cart');
+    }
+  }
+
+  function closeSheet() {
+    const wrap = $('#sheetWrap');
+    if (wrap.hidden) return;
+    wrap.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- phone + form ---------- */
+  function normalizePhone(raw) {
+    let d = String(raw || '').replace(/[^\d+]/g, '');
+    if (d.startsWith('+')) d = d.slice(1);
+    if (d.startsWith('0020')) d = d.slice(4);
+    else if (d.startsWith('20') && d.length === 12) d = d.slice(2);
+    return d;
+  }
+  const validPhone = d => /^01[0-9]{9}$/.test(d);
+  const validName = v => v.trim().length >= 2;
+  const validAddr = v => v.trim().length >= 5;
+
+  function readForm() {
+    return {
+      name: $('#fName').value.trim(),
+      phoneRaw: $('#fPhone').value,
+      phone: normalizePhone($('#fPhone').value),
+      address: $('#fAddr').value.trim(),
+      notes: $('#fNotes').value.trim()
+    };
+  }
+
+  function mark(fieldId, errId, ok) {
+    const f = $('#' + fieldId).closest('.field');
+    const e = $('#' + errId);
+    f.classList.toggle('bad', !ok);
+    e.hidden = ok;
+  }
+
+  function checkField(id) {
+    const d = readForm();
+    if (id === 'fName') mark('fName', 'eName', validName(d.name));
+    if (id === 'fPhone') mark('fPhone', 'ePhone', validPhone(d.phone));
+    if (id === 'fAddr') mark('fAddr', 'eAddr', validAddr(d.address));
+  }
+
+  function validate(showErrors) {
+    const d = readForm();
+    const okName = validName(d.name);
+    const okPhone = validPhone(d.phone);
+    const okAddr = validAddr(d.address);
+    if (showErrors) {
+      mark('fName', 'eName', okName);
+      mark('fPhone', 'ePhone', okPhone);
+      mark('fAddr', 'eAddr', okAddr);
+    }
+    const ok = okName && okPhone && okAddr;
+    const btn = $('#sendWa');
+    btn.disabled = !ok;
+    $('#sendHint').hidden = ok;
+    return ok;
+  }
+
+  /* ---------- the WhatsApp message ---------- */
+  function buildMessage(d) {
+    const t = totals();
+    const lines = [];
+    lines.push('طلب جديد من صفحة روستيكا');
+    lines.push('');
+    cart.forEach(line => {
+      const size = line.size ? ' (' + line.size + ')' : '';
+      lines.push('• ' + line.name + size + ' × ' + line.qty + ' — ' + (line.price * line.qty) + ' ' + ORDER.currency);
+    });
+    lines.push('');
+    lines.push('الإجمالي: ' + t.items + ' ' + ORDER.currency);
+    /* >>> DELIVERY FEE HOOK (message) <<<
+       No flat fee set -> the range line Eslam gave, and the total stays
+       "subtotal + delivery". A flat fee set -> one exact total. */
+    if (t.hasFlat) {
+      lines.push('التوصيل: ' + t.delivery + ' ' + ORDER.currency);
+      lines.push('المطلوب: ' + t.grand + ' ' + ORDER.currency);
+    } else {
+      lines.push('التوصيل: ' + t.rangeMin + ' إلى ' + t.rangeMax + ' ' + ORDER.currency + ' ' + t.rangeLabel);
+      lines.push('المطلوب: ' + t.items + ' ' + ORDER.currency + ' + التوصيل');
+    }
+    lines.push('');
+    lines.push('الاسم: ' + d.name);
+    lines.push('الموبايل: ' + d.phone);
+    lines.push('العنوان: ' + d.address);
+    if (d.notes) lines.push('ملاحظات: ' + d.notes);
+    return lines.join('\n');
+  }
+
+  const waUrl = text => 'https://wa.me/' + ORDER.whatsapp + '?text=' + encodeURIComponent(text);
+
+  /* ---------- wire it up ---------- */
+  buildMenu();
+  paintMenu();
+  paintCartBar();
+  paintSheet();
+
+  /* restore saved customer details */
+  const savedCust = load(ORDER.custKey, null);
+  if (savedCust && typeof savedCust === 'object') {
+    if (savedCust.name) $('#fName').value = savedCust.name;
+    if (savedCust.phone) $('#fPhone').value = savedCust.phone;
+    if (savedCust.address) $('#fAddr').value = savedCust.address;
+  }
+  validate(false);
+
+  /* menu controls (delegated: works for controls built at any time) */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.oc-add, .oc-plus, .oc-minus');
+    if (!btn) return;
+    const oc = btn.closest('.oc');
+    if (!oc) return;
+    e.preventDefault();
+    if (btn.classList.contains('oc-minus')) bump(oc.dataset.key, -1);
+    else addItem(oc.dataset.key);
+  });
+
+  /* cart bar */
+  $('#cartbar').addEventListener('click', () => openSheet('cart'));
+  $('#sheetX').addEventListener('click', closeSheet);
+  $('#sheetVeil').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  $('#sheetBack').addEventListener('click', () => showStep('cart'));
+  $('#toForm').addEventListener('click', () => { if (cart.length) { showStep('form'); validate(false); } });
+  $('#clearCart').addEventListener('click', () => {
+    if (!cart.length) return;
+    if (confirm('تمسح كل حاجة في السلة؟')) { cart = []; commit(); closeSheet(); }
+  });
+
+  /* sheet quantity steppers */
+  $('#cartList').addEventListener('click', e => {
+    const btn = e.target.closest('.cl-plus, .cl-minus');
+    if (!btn) return;
+    const li = btn.closest('.cl');
+    if (!li) return;
+    bump(li.dataset.key, btn.classList.contains('cl-plus') ? 1 : -1);
+    if (!cart.length) showStep('cart');
+  });
+
+  /* live validation */
+  ['fName', 'fPhone', 'fAddr'].forEach(id => {
+    const el = $('#' + id);
+    el.addEventListener('input', () => {
+      validate(false);
+      /* once a field has been flagged, clear the message the moment it is fixed */
+      if (el.closest('.field').classList.contains('bad')) checkField(id);
+    });
+    el.addEventListener('blur', () => { if (el.value.trim()) checkField(id); });
+  });
+  $('#fPhone').addEventListener('input', e => {
+    /* keep it to digits and a leading + so the field stays readable */
+    const v = e.target.value.replace(/[^\d+]/g, '');
+    if (v !== e.target.value) e.target.value = v;
+  });
+
+  /* submit -> WhatsApp */
+  $('#stepForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate(true)) {
+      const firstBad = $('.field.bad input, .field.bad textarea');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    const d = readForm();
+    save(ORDER.custKey, { name: d.name, phone: d.phone, address: d.address });
+    const text = buildMessage(d);
+    const url = waUrl(text);
+
+    $('#msgPreview').textContent = text;
+    $('#waLink').href = url;
+    showStep('done');
+
+    /* open WhatsApp in a new tab; if the popup is blocked the button on the
+       done screen still carries the same link */
+    try { window.open(url, '_blank', 'noopener'); } catch (err) {}
+  });
+
+  $('#newOrder').addEventListener('click', () => {
+    cart = [];
+    commit();
+    closeSheet();
+  });
+
+  /* keep two open tabs from fighting over the cart */
+  window.addEventListener('storage', e => {
+    if (e.key !== ORDER.cartKey) return;
+    cart = load(ORDER.cartKey, []);
+    if (!Array.isArray(cart)) cart = [];
+    paintMenu(); paintCartBar(); paintSheet();
+  });
+})();
+
+</script>
+</body></html>
+
