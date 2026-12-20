@@ -55,7 +55,7 @@
   --wa:#1d6b45;
 
   --f-display:Amiri,serif; --f-text:Almarai,Tahoma,Arial,sans-serif;
-  --fs-hero:clamp(38px,11.4vw,58px); --fs-hook:clamp(25px,7vw,34px); --fs-h2:clamp(28px,8vw,40px);
+  --fs-hero:clamp(36px,10.6vw,56px); --fs-hook:clamp(25px,7vw,34px); --fs-h2:clamp(28px,8vw,40px);
   --fs-title:20px; --fs-body:14px; --fs-small:12px; --fs-micro:8.5px;
 
   --s1:4px; --s2:8px; --s3:14px; --s4:22px; --s5:34px; --s6:48px;
@@ -98,26 +98,26 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 /* ---- hero -------------------------------------------------------------- */
 .hero{position:relative;overflow:hidden}
 .hero-media{position:relative}
-.hero-media img{inline-size:100%;block-size:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 58%}
+.hero-media img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 62%}
 .hero-media::after{content:"";position:absolute;inset:auto 0 -1px 0;block-size:110px;background:linear-gradient(180deg,rgba(21,16,13,0),var(--ink) 92%)}
-.hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding-block:0 var(--s3)}
+.hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding-block:0 10px}
 .hero h1{font:700 var(--fs-hero)/1.16 var(--f-display);margin-block:var(--s2) 10px}
 .hero h1 em{font-style:normal;color:var(--copper-2)}
 .lede{max-inline-size:30ch;font-size:var(--fs-small);line-height:1.85;color:var(--cream-2)}
 
 /* component: the one call to action, repeated down the page */
 .btn-cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);inline-size:100%;min-block-size:56px;
-  margin-block-start:var(--s4);background:var(--copper);color:#1a1008;font:700 15px/1 var(--f-text);letter-spacing:.01em;border-radius:var(--r2)}
+  margin-block-start:var(--s3);background:var(--copper);color:#1a1008;font:700 15px/1 var(--f-text);letter-spacing:.01em;border-radius:var(--r2)}
 .btn-cta svg{inline-size:17px;block-size:17px;stroke-width:2}
 .cta-band{padding-block:var(--s5) var(--s1)}
-.hero-phone{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-block-start:var(--s3);font-size:11.5px;color:var(--muted)}
+.hero-phone{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-block-start:10px;font-size:11.5px;color:var(--muted)}
 .hero-phone a{color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .hero-phone svg{inline-size:13px;block-size:13px;color:var(--copper)}
 
 /* ---- section rhythm ---------------------------------------------------- */
 .sec{padding-block:var(--s5) var(--s1)}
 .hook-line{font:700 var(--fs-hook)/1.32 var(--f-display);margin-block-start:10px}
-.hook-sub{margin-block-start:10px;font-size:var(--fs-small);line-height:1.8;color:var(--muted);max-inline-size:34ch}
+.hook-sub{margin-block-start:8px;font-size:var(--fs-small);line-height:1.8;color:var(--muted);max-inline-size:34ch}
 
 /* ---- offer cards (component: .card) ------------------------------------ */
 .offers-rail{display:flex;gap:var(--s3);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;margin-block-start:var(--s4);padding-block-end:var(--s1);scroll-snap-type:x mandatory}
@@ -392,7 +392,7 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 <main id="top">
 
 <section class="hero">
-  <div class="hero-media"><img src="assets/food-900.webp" width="900" height="859" alt="فطير شرقي وبيتزا وكريب من مطعم روستيكا" fetchpriority="high"></div>
+  <div class="hero-media"><img src="assets/hero-pizza.jpg" width="880" height="866" alt="بيتزا من فرن روستيكا بالسحب" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <p class="en">ROSTIKA · MANSOURA</p>
     <h1>من الفرن<br><em>لدراعك</em></h1>
@@ -405,7 +405,6 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 <section class="sec wrap" id="offers" aria-labelledby="hook-title">
   <p class="en">SPECIAL OFFERS</p>
   <h2 class="hook-line" id="hook-title">بيتزتين صغيرين بـ160 جنيه،<br>وخصم 25% على الكرسبي</h2>
-  <p class="hook-sub">٥ عروض على المنيو — اختار العرض وابعته على واتساب.</p>
   <!-- كل كارت عرض: صورة + .offer-tag / h3 / p / .offer-price / .offer-cta. -->
   <div class="offers-rail">
     <article class="offer"><div class="offer-media"><img src="assets/offer-pizza.jpg" alt="عرض البيتزا: بيتزا مشكل فراخ صغير + بيتزا مارجريتا صغير" loading="lazy"></div><p class="en offer-tag">OFFER</p><h3>عرض البيتزا</h3><p class="offer-desc">بيتزا مشكل فراخ صغير + بيتزا مارجريتا صغير</p><div class="offer-foot"><span class="offer-price">160 <span class="cur">ج.م</span></span><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%E2%80%94%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D8%B4%D9%83%D9%84%20%D9%81%D8%B1%D8%A7%D8%AE%20%D8%B5%D8%BA%D9%8A%D8%B1%20%2B%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D8%A7%D8%B1%D8%AC%D8%B1%D9%8A%D8%AA%D8%A7%20%D8%B5%D8%BA%D9%8A%D8%B1%20%28160%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer">اطلب العرض <span aria-hidden="true">›</span></a></div></article>
