@@ -91,9 +91,9 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 /* buttons */
 .btn-primary,.btn-send{display:flex;align-items:center;justify-content:center;gap:8px;inline-size:100%;min-block-size:52px;margin-block-start:14px;border:0;border-radius:3px;font-size:14px;font-weight:700;letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,opacity .14s ease}
 .btn-primary{background:linear-gradient(180deg,#dfc48d,#bf9c58);color:#20160c;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.btn-send{background:linear-gradient(180deg,var(--wa-hi),var(--wa-lo));color:#f3fbf6;border:1px solid var(--wa-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.btn-send{background:linear-gradient(180deg,var(--wa-hi),var(--wa-lo));color:#f3fbf6;border:1px solid var(--wa-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);text-decoration:none;-webkit-user-select:none;user-select:none}
 .btn-primary:active,.btn-send:active{transform:scale(.99)}
-.btn-send[disabled]{opacity:.45;cursor:default}
+.btn-send[aria-disabled="true"]{opacity:.5}
 .btn-quiet{display:block;inline-size:100%;min-block-size:44px;margin-block-start:8px;border:0;background:transparent;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* form */
@@ -112,13 +112,6 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 .send-hint{margin-block-start:8px;text-align:center;font-size:11px;color:var(--muted)}
 .send-hint[hidden]{display:none}
 
-/* done */
-.done{text-align:center;padding-block:6px 4px}
-.done-mark{display:grid;place-items:center;inline-size:56px;block-size:56px;margin:6px auto 12px;border-radius:50%;border:1px solid var(--line);background:rgba(201,169,106,.12);color:var(--gold-2);font-size:26px;line-height:1}
-.done h3{font:700 22px/1.3 Amiri,serif;color:var(--cream)}
-.done p{margin-block:8px 0;font-size:12px;color:var(--cream-2);line-height:1.8}
-.done a.btn-send{text-decoration:none}
-.msg-preview{margin-block-start:14px;padding:12px;border:1px solid var(--line-soft);border-radius:3px;background:rgba(0,0,0,.28);color:var(--cream-2);font:400 12px/1.85 Almarai,Tahoma,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start;direction:rtl;max-block-size:34vh;overflow:auto}
 
 @media(max-width:360px){
   .cartbar{inset-inline:7px;padding-inline:10px 6px;gap:6px}
@@ -143,7 +136,6 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 .t-delivery b{font-size:14px;color:var(--gold-2)}
 .t-range{font-family:Amiri,serif;font-size:16px}
 .t-grand b{text-align:end;line-height:1.2}
-.done-sub{font-size:11.5px;color:var(--muted);margin-block-start:10px}
 @media(max-width:360px){.cb-note{display:none}}
 /* stepper reads − n + left-to-right (RTL-safe) */
 .oc-step{flex-direction:row-reverse}
@@ -254,19 +246,9 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
           <label for="fNotes">ملاحظات <span class="opt">(اختياري)</span></label>
           <textarea id="fNotes" name="notes" rows="2" placeholder="مثلاً: بدون بصل، كاتشب زيادة"></textarea>
         </div>
-        <button class="btn-send" id="sendWa" type="submit" disabled>ابعت الطلب على واتساب</button>
+        <a class="btn-send" id="sendWa" href="#" role="button" aria-disabled="true" rel="noopener">ابعت الطلب على واتساب</a>
         <p class="send-hint" id="sendHint">كمّل الاسم والموبايل والعنوان الأول.</p>
       </form>
-
-      <div class="step done" id="stepDone" hidden>
-        <div class="done-mark" aria-hidden="true">✓</div>
-        <h3>الطلب جاهز للإرسال</h3>
-        <p>فاتحينلك واتساب المطعم بالطلب. دوس <strong>إرسال</strong> في المحادثة عشان الطلب يوصل.</p>
-        <p class="done-sub">واتساب مفتحش؟ اضغط الزرار ده.</p>
-        <a class="btn-send" id="waLink" href="#" target="_blank" rel="noopener noreferrer">افتح واتساب وابعت الطلب</a>
-        <pre class="msg-preview" id="msgPreview"></pre>
-        <button class="btn-quiet" id="newOrder" type="button">امسح الطلب وابدأ من جديد</button>
-      </div>
 
     </div>
   </section>
@@ -509,6 +491,7 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
     $('#toForm').disabled = cart.length === 0;
     const count = cart.reduce((n, l) => n + l.qty, 0);
     $('#formSum').innerHTML = '<b>' + count + '</b> ' + countWord(count) + ' · الإجمالي <b>' + esc(money(t.grand)) + '</b>';
+    updateSend();
   }
 
   /* ---------- sheet ---------- */
@@ -517,9 +500,8 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
   function showStep(name) {
     $('#stepCart').hidden = name !== 'cart';
     $('#stepForm').hidden = name !== 'form';
-    $('#stepDone').hidden = name !== 'done';
     $('#sheetBack').hidden = name === 'cart';
-    $('#sheetTitle').textContent = name === 'form' ? 'بيانات التوصيل' : (name === 'done' ? 'الطلب' : 'طلبك');
+    $('#sheetTitle').textContent = name === 'form' ? 'بيانات التوصيل' : 'طلبك';
     const body = $('.sheet-body');
     if (body) body.scrollTop = 0;
   }
@@ -547,8 +529,16 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
   }
 
   /* ---------- phone + form ---------- */
+  /* An Arabic keyboard on Android types ٠١٢٣… (or ۰۱۲۳…), so accept those and
+     convert to ASCII before validating. Without this the field silently throws
+     away every digit the customer types and the send can never be armed. */
+  const toAsciiDigits = s => String(s == null ? '' : s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => {
+    const cp = c.charCodeAt(0);
+    return String(cp >= 0x06F0 ? cp - 0x06F0 : cp - 0x0660);
+  });
+
   function normalizePhone(raw) {
-    let d = String(raw || '').replace(/[^\d+]/g, '');
+    let d = toAsciiDigits(raw).replace(/[^\d+]/g, '');
     if (d.startsWith('+')) d = d.slice(1);
     if (d.startsWith('0020')) d = d.slice(4);
     else if (d.startsWith('20') && d.length === 12) d = d.slice(2);
@@ -593,9 +583,7 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
       mark('fAddr', 'eAddr', okAddr);
     }
     const ok = okName && okPhone && okAddr;
-    const btn = $('#sendWa');
-    btn.disabled = !ok;
-    $('#sendHint').hidden = ok;
+    updateSend();
     return ok;
   }
 
@@ -630,6 +618,27 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
   }
 
   const waUrl = text => 'https://wa.me/' + ORDER.whatsapp + '?text=' + encodeURIComponent(text);
+
+  /* ---------- the send control ----------
+     It is a plain <a>. Its href is kept current on every cart or field change,
+     so a tap is an ordinary top-level navigation to wa.me: no window.open, no
+     synthetic click, nothing an Android in-app browser or a popup blocker can
+     swallow. The href is only ever set to a real wa.me URL. */
+  function sendUrl() {
+    if (!cart.length) return null;
+    const d = readForm();
+    if (!validName(d.name) || !validPhone(d.phone) || !validAddr(d.address)) return null;
+    return waUrl(buildMessage(d));
+  }
+
+  function updateSend() {
+    const a = $('#sendWa');
+    if (!a) return;
+    const url = sendUrl();
+    a.setAttribute('aria-disabled', url ? 'false' : 'true');
+    a.setAttribute('href', url || '#');
+    $('#sendHint').hidden = !!url;
+  }
 
   /* ---------- wire it up ---------- */
   buildMenu();
@@ -691,37 +700,30 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
     el.addEventListener('blur', () => { if (el.value.trim()) checkField(id); });
   });
   $('#fPhone').addEventListener('input', e => {
-    /* keep it to digits and a leading + so the field stays readable */
-    const v = e.target.value.replace(/[^\d+]/g, '');
+    /* normalise Arabic-Indic digits to ASCII and drop separators; never blank
+       the field, which is what made the send look dead on an Arabic keyboard */
+    const v = toAsciiDigits(e.target.value).replace(/[^\d+]/g, '');
     if (v !== e.target.value) e.target.value = v;
   });
 
-  /* submit -> WhatsApp */
-  $('#stepForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if (!validate(true)) {
+  /* send -> WhatsApp. The anchor does the navigating; this handler only makes
+     sure the href is current and remembers the details. It never cancels the
+     navigation, and a failure in it can never block the send. */
+  $('#sendWa').addEventListener('click', e => {
+    let url = null;
+    try { url = sendUrl(); } catch (err) { url = null; }
+    if (!url) {
+      e.preventDefault();
+      validate(true);
       const firstBad = $('.field.bad input, .field.bad textarea');
-      if (firstBad) firstBad.focus();
+      if (firstBad) { try { firstBad.focus(); } catch (err) {} }
       return;
     }
-    const d = readForm();
-    save(ORDER.custKey, { name: d.name, phone: d.phone, address: d.address });
-    const text = buildMessage(d);
-    const url = waUrl(text);
-
-    $('#msgPreview').textContent = text;
-    $('#waLink').href = url;
-    showStep('done');
-
-    /* open WhatsApp in a new tab; if the popup is blocked the button on the
-       done screen still carries the same link */
-    try { window.open(url, '_blank', 'noopener'); } catch (err) {}
-  });
-
-  $('#newOrder').addEventListener('click', () => {
-    cart = [];
-    commit();
-    closeSheet();
+    e.currentTarget.setAttribute('href', url);
+    try {
+      const d = readForm();
+      save(ORDER.custKey, { name: d.name, phone: d.phone, address: d.address });
+    } catch (err) {}
   });
 
   /* keep two open tabs from fighting over the cart */
