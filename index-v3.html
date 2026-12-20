@@ -120,9 +120,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 .hook-sub{margin-block-start:8px;font-size:var(--fs-small);line-height:1.8;color:var(--muted);max-inline-size:34ch}
 
 /* ---- offer cards (component: .card) ------------------------------------ */
-.offers-rail{display:flex;gap:var(--s3);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;margin-block-start:var(--s4);padding-block-end:var(--s1);scroll-snap-type:x mandatory}
+.offers-rail{display:flex;gap:var(--s4);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;margin-block-start:var(--s4);padding-block-end:var(--s1);scroll-snap-type:x mandatory;scroll-behavior:smooth}
 .offers-rail::-webkit-scrollbar{display:none}
-.offer{flex:none;inline-size:78vw;max-inline-size:330px;scroll-snap-align:start;display:flex;flex-direction:column}
+.offer{flex:none;inline-size:100%;max-inline-size:none;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
 .offer-media{border-radius:var(--r1);overflow:hidden;background:var(--ink-2)}
 .offer-media img{inline-size:100%;block-size:auto;aspect-ratio:16/10;object-fit:cover}
 .offer-tag{margin-block-start:var(--s3)}
@@ -133,6 +133,10 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 .offer-price .cur{font:400 10px/1 var(--f-text);color:var(--muted);letter-spacing:.04em}
 .offer-was{font:400 11px/1 var(--f-text);color:var(--muted);text-decoration:line-through;margin-inline-start:7px}
 .offer-cta{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--copper);white-space:nowrap;border-block-end:1px solid rgba(192,139,87,.4);padding-block-end:2px}
+.offer-dots{display:flex;align-items:center;justify-content:center;gap:2px;margin-block-start:var(--s3)}
+.offer-dots button{inline-size:24px;block-size:24px;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer}
+.offer-dots button::before{content:"";inline-size:6px;block-size:6px;border-radius:50%;background:rgba(246,239,228,.2);transition:inline-size .25s,background .25s,border-radius .25s}
+.offer-dots button[aria-current=true]::before{inline-size:20px;border-radius:99px;background:var(--copper)}
 
 /* ---- menu -------------------------------------------------------------- */
 .menu{padding-block:var(--s5) 0;scroll-margin-block-start:70px}
@@ -143,10 +147,10 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 .howto{margin-block-start:10px;font-size:11px;color:var(--muted);text-align:center}
 .menu-nav{position:sticky;inset-block-start:60px;z-index:6;display:flex;align-items:center;gap:var(--s2);margin-inline:calc(-1 * var(--s4));padding:10px var(--s4);
   background:rgba(21,16,13,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block-end:1px solid var(--line);margin-block-start:var(--s4)}
-.chips{display:flex;min-inline-size:0;gap:var(--s2);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding-block:2px}
+.chips{display:flex;min-inline-size:0;gap:var(--s2);overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;padding-block:2px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent)}
 .chips::-webkit-scrollbar{display:none}
 /* component: chip */
-.chip{flex:none;display:inline-flex;align-items:center;min-block-size:38px;padding-inline:var(--s3);border-radius:var(--r-pill);border:1px solid var(--line);color:var(--cream-2);white-space:nowrap;font-size:11px;font-weight:700}
+.chip{flex:none;display:inline-flex;align-items:center;min-block-size:38px;padding-inline:var(--s3);border-radius:var(--r-pill);border:1px solid var(--line);color:var(--cream-2);white-space:nowrap;font-size:11px;font-weight:700;scroll-snap-align:start}
 .chip[aria-current=true]{background:var(--copper);border-color:transparent;color:#1a1008}
 .chip-controls{display:flex;flex:none;align-items:center;gap:6px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
 .chip-controls[hidden]{display:none}
@@ -396,7 +400,7 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
   <div class="wrap hero-in">
     <p class="en">ROSTIKA · MANSOURA</p>
     <h1>من الفرن<br><em>لدراعك</em></h1>
-    <p class="lede">فطير شرقي وكريب وبيتزا وحلو، بأسعار المنيو زي ما هي.</p>
+    <p class="lede">فطير شرقي وكريب وبيتزا، والأسعار زي ما هي في المنيو.</p>
     <a class="btn-cta" href="#menu">اطلب دلوقتي <svg><use href="#ico-down"/></svg></a>
     <p class="hero-phone"><svg><use href="#ico-phone"/></svg> أو كلمنا <a href="tel:01025151919"><bdi>01025151919</bdi></a></p>
   </div>
@@ -413,6 +417,32 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
     <article class="offer"><div class="offer-media"><img src="assets/offer-crepe.jpg" alt="عرض الكريب المشكل: 3 كريب مشكل فراخ" loading="lazy"></div><p class="en offer-tag">OFFER</p><h3>عرض الكريب المشكل</h3><p class="offer-desc">3 كريب مشكل فراخ</p><div class="offer-foot"><span class="offer-price">350 <span class="cur">ج.م</span><span class="offer-was">375</span></span><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%20%E2%80%94%203%20%D9%83%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B4%D9%83%D9%84%20%D9%81%D8%B1%D8%A7%D8%AE%20%28350%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer">اطلب العرض <span aria-hidden="true">›</span></a></div></article>
     <article class="offer"><div class="offer-media"><img src="assets/offer-bonica.jpg" alt="عرض سوبر بونيكا: كريب سوبر بونيكا" loading="lazy"></div><p class="en offer-tag">OFFER</p><h3>عرض سوبر بونيكا</h3><p class="offer-desc">كريب سوبر بونيكا</p><div class="offer-foot"><span class="offer-price">60 <span class="cur">ج.م</span></span><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D9%88%D8%A8%D8%B1%20%D8%A8%D9%88%D9%86%D9%8A%D9%83%D8%A7%20%E2%80%94%20%D9%83%D8%B1%D9%8A%D8%A8%20%D8%B3%D9%88%D8%A8%D8%B1%20%D8%A8%D9%88%D9%86%D9%8A%D9%83%D8%A7%20%2860%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer">اطلب العرض <span aria-hidden="true">›</span></a></div></article>
   </div>
+  <div class="offer-dots" aria-label="التنقل بين العروض"></div>
+  <script>
+  (() => {
+    const rail = document.querySelector(".offers-rail"), dots = document.querySelector(".offer-dots");
+    if (!rail || !dots) return;
+    const cards = Array.from(rail.querySelectorAll(".offer"));
+    cards.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "عرض " + (i + 1) + " من " + cards.length);
+      if (!i) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", () => cards[i].scrollIntoView({inline:"start", block:"nearest", behavior:"instant"}));
+      dots.appendChild(b);
+    });
+    const btns = Array.from(dots.children);
+    const mark = () => {
+      const r = rail.getBoundingClientRect();
+      let best = 0, bd = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().right - r.right); if (d < bd) { bd = d; best = i; } });
+      btns.forEach((b, i) => i === best ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    };
+    let t;
+    rail.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(mark, 90); }, {passive:true});
+    mark();
+  })();
+  </script>
 </section>
 <div class="wrap cta-band"><a class="btn-cta" href="#menu">اطلب دلوقتي <svg><use href="#ico-down"/></svg></a></div>
 
