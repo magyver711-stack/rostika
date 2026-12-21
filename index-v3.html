@@ -120,9 +120,6 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--red);outline-offset
   margin-block-start:var(--s3);background:var(--red-2);color:#fff;font:700 16px/1 var(--f-text);letter-spacing:.01em;border-radius:var(--r-pill)}
 .btn-cta svg{inline-size:17px;block-size:17px;stroke-width:2}
 .cta-band{padding-block:var(--s5) var(--s1)}
-.hero-phone{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-block-start:12px;font-size:13.5px;color:var(--muted)}
-.hero-phone a{color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:.04em;display:inline-block;padding-block:12px;margin-block:-12px}
-.hero-phone svg{inline-size:13px;block-size:13px;color:var(--orange-hi)}
 
 /* ---- section rhythm ---------------------------------------------------- */
 .sec{padding-block:var(--s5) var(--s1)}
@@ -268,6 +265,20 @@ address{font-style:normal;margin-block:var(--s3) 0;font-size:14.5px;line-height:
   .offer-fig{font-size:42px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---- mobile hero: fills the first screen, photo flexes so the CTA clears the order bar ---- */
+@media (max-width:736px){
+  .hero{display:flex;flex-direction:column;
+    block-size:calc(100vh - 159px);block-size:calc(100svh - 159px)}
+  .hero-media{flex:1 1 auto;display:flex;min-block-size:90px;max-block-size:calc(100vw * .75);overflow:hidden}
+  .hero-media img{block-size:100%;aspect-ratio:auto}
+  .hero-in{flex:0 0 auto;padding-block:0 14px}
+}
+@media (max-height:700px){
+  .hero-mark{block-size:92px;margin-block:0 6px}
+  .hero h1{font-size:31px}
+  .lede{font-size:14px;margin-block-start:8px}
+}
 
 
 
@@ -454,7 +465,6 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
     <h1>من الفرن<br><em>لدراعك</em></h1>
     <p class="lede">روستيكا – من الفطير للكريب،<br>كله على مزاجك!</p>
     <a class="btn-cta" href="#menu">اطلب دلوقتي <svg><use href="#ico-down"/></svg></a>
-    <p class="hero-phone"><svg><use href="#ico-phone"/></svg> أو كلمنا <a href="tel:01025151919"><bdi>01025151919</bdi></a></p>
   </div>
 </section>
 
