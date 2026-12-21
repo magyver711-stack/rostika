@@ -243,7 +243,7 @@ address{font-style:normal;margin-block:var(--s3) 0;font-size:14.5px;line-height:
   .hero-mark{block-size:168px}
   .hero h1{font-size:74px}
   .lede{font-size:14px}
-  .offers-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));overflow:visible;gap:var(--s4)}
+  .offers-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:var(--s4)}
   .offer-dots{display:none}
   .offer{inline-size:auto;max-inline-size:none}
   .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
@@ -252,6 +252,11 @@ address{font-style:normal;margin-block:var(--s3) 0;font-size:14.5px;line-height:
   .map-cta{margin-block-start:0;justify-self:end}
   .footer{grid-template-columns:1fr auto;align-items:center}
   .orderbar a,.orderbar button{font-size:15px}
+}
+@media(min-width:1024px){
+  .offers-rail{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .offer-ring{inline-size:140px;block-size:140px}
+  .offer-fig{font-size:42px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
@@ -441,6 +446,7 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
     <article class="offer"><div class="offer-ring"><img decoding="async" src="assets/offer-crispy.webp" alt="عرض الكرسبي: 2 كريب كرسبي + بطاطس كبير" loading="lazy"></div><p class="en offer-tag">HOT</p><h3>عرض الكرسبي</h3><p class="offer-desc">2 كريب كرسبي + بطاطس كبير</p><div class="offer-price-block"><p class="offer-fig"><span class="cur">خصم</span>25%</p></div><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%E2%80%94%202%20%D9%83%D8%B1%D9%8A%D8%A8%20%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%2B%20%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3%20%D9%83%D8%A8%D9%8A%D8%B1%20%28%D8%AE%D8%B5%D9%85%2025%25%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-cart"/></svg>اطلب العرض</a></article>
     <article class="offer"><div class="offer-ring"><img decoding="async" src="assets/offer-feteer.webp" alt="عرض الفطير: فطيرة استاتلي صغير + فطيرة مشكل فراخ" loading="lazy"></div><p class="en offer-tag">SPECIAL OFFER</p><h3>عرض الفطير</h3><p class="offer-desc">فطيرة استاتلي صغير + فطيرة مشكل فراخ</p><div class="offer-price-block"><p class="offer-fig">265<span class="cur">ج.م</span></p><p class="offer-was"><s>280 ج.م</s></p></div><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D8%B7%D9%8A%D8%B1%20%E2%80%94%20%D9%81%D8%A7%D8%B7%D9%8A%D8%B1%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%A7%D8%AA%D9%84%D9%8A%20%D8%B5%D8%BA%D9%8A%D8%B1%20%2B%20%D9%81%D8%B7%D9%8A%D8%B1%D8%A9%20%D9%85%D8%B4%D9%83%D9%84%20%D9%81%D8%B1%D8%A7%D8%AE%20%28265%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-cart"/></svg>اطلب العرض</a></article>
     <article class="offer"><div class="offer-ring"><img decoding="async" src="assets/offer-crepe.webp" alt="عرض الكريب المشكل: 3 كريب مشكل فراخ" loading="lazy"></div><p class="en offer-tag">OFFER</p><h3>عرض الكريب المشكل</h3><p class="offer-desc">3 كريب مشكل فراخ</p><div class="offer-price-block"><p class="offer-fig">350<span class="cur">ج.م</span></p><p class="offer-was"><s>375 ج.م</s></p></div><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%20%E2%80%94%203%20%D9%83%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B4%D9%83%D9%84%20%D9%81%D8%B1%D8%A7%D8%AE%20%28350%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-cart"/></svg>اطلب العرض</a></article>
+    <article class="offer"><div class="offer-ring"><img decoding="async" src="assets/offer-bonica.webp" alt="عرض سوبر بويكا: 3 كريب سوبر بويكا" loading="lazy"></div><p class="en offer-tag">OFFER</p><h3>عرض سوبر بويكا</h3><p class="offer-desc">3 كريب سوبر بويكا</p><div class="offer-price-block"><p class="offer-fig">360<span class="cur">ج.م</span></p><p class="offer-was"><s>405 ج.م</s></p></div><a class="offer-cta" href="https://wa.me/201025151919?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D9%88%D8%A8%D8%B1%20%D8%A8%D9%88%D9%8A%D9%83%D8%A7%20%E2%80%94%203%20%D9%83%D8%B1%D9%8A%D8%A8%20%D8%B3%D9%88%D8%A8%D8%B1%20%D8%A8%D9%88%D9%8A%D9%83%D8%A7%20%28360%20%D8%AC.%D9%85%29%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D9%86%D9%88%D8%A7%D9%86%3A" target="_blank" rel="noopener noreferrer"><svg><use href="#ico-cart"/></svg>اطلب العرض</a></article>
   </div>
   <div class="offer-dots" aria-label="التنقل بين العروض"></div>
   <script>
