@@ -88,7 +88,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 /* ---- top bar ----------------------------------------------------------- */
 .topbar{position:sticky;inset-block-start:0;z-index:7;background:rgba(21,16,13,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block-end:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:var(--s3);min-block-size:66px}
-.brand{display:inline-flex;align-items:center;min-block-size:44px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-block-size:44px;max-inline-size:100%}
+.brand-text{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
+.brand-tag{font-size:12px;line-height:1.25;color:var(--cream-2);white-space:nowrap}
 .brand-name{font:700 22px/1 var(--f-display);letter-spacing:.01em}
 .spacer{flex:1}
 .topbar-meta{font-size:12px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
@@ -101,9 +103,10 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--copper);outline-off
 .hero-media img{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 62%}
 .hero-media::after{content:"";position:absolute;inset:auto 0 -1px 0;block-size:110px;background:linear-gradient(180deg,rgba(21,16,13,0),var(--ink) 92%)}
 .hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding-block:0 10px}
-.hero h1{font:700 var(--fs-hero)/1.16 var(--f-display);margin-block:var(--s2) 10px}
+.hero-mark{align-self:flex-start;block-size:132px;inline-size:auto;margin-block:0 10px}
+.hero h1{font:700 var(--fs-hero)/1.16 var(--f-display);margin-block:0 10px}
 .hero h1 em{font-style:normal;color:var(--copper-2)}
-.lede{max-inline-size:30ch;font-size:var(--fs-small);line-height:1.85;color:var(--cream-2)}
+.lede{max-inline-size:34ch;font-size:15px;line-height:1.8;color:var(--cream-2);text-wrap:balance}
 
 /* component: the one call to action, repeated down the page */
 .btn-cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);inline-size:100%;min-block-size:58px;
@@ -217,6 +220,9 @@ address{font-style:normal;margin-block:var(--s3) 0;font-size:14.5px;line-height:
   .offer-cta:hover{color:var(--copper-2)}
   .orderbar .call:hover,.orderbar .location:hover,.map-cta:hover{color:var(--cream)}
 }
+@media(max-width:379px){
+  .brand-tag{display:none}
+}
 @media(max-width:360px){
   .wrap{padding-inline:16px}
   .menu-nav{margin-inline:-16px;padding-inline:16px}
@@ -229,6 +235,7 @@ address{font-style:normal;margin-block:var(--s3) 0;font-size:14.5px;line-height:
   .menu-nav{margin-inline:-40px;padding-inline:40px}
   .topbar-in{min-block-size:72px}
   .hero-in{min-block-size:500px;padding-block:90px 40px}
+  .hero-mark{block-size:168px}
   .hero h1{font-size:60px}
   .lede{font-size:14px}
   .offers-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:var(--s4)}
@@ -400,9 +407,8 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 <a class="skip" href="#menu">انتقل للمنيو</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="ico-wa" viewBox="0 0 24 24"><path d="M20.6 11.9a8.5 8.5 0 0 1-12.7 7.4l-4.5 1.2 1.2-4.4a8.5 8.5 0 1 1 16-4.2Z"/><path d="M9.5 8.4c-.4-.8-1.2-.5-1.6.1-1.3 1.7 1.2 5.7 4.7 7 1.9.7 3.2.1 3.5-.9.2-.5 0-.8-.5-1.1l-1.7-.8c-.4-.2-.7.1-1.1.7-.2.3-.6.2-1-.1a8.5 8.5 0 0 1-2.3-2.4c-.2-.4 0-.6.3-.9.4-.3.1-.8-.3-1.6Z" fill="currentColor" stroke="none"/></symbol><symbol id="ico-phone" viewBox="0 0 24 24"><path d="m8 3 2.3 4.8-2.2 2a14 14 0 0 0 6.1 6.1l2-2.2L21 16v3c0 1.2-.9 2-2 2C10.2 21 3 13.8 3 5c0-1.1.8-2 2-2h3Z"/></symbol><symbol id="ico-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 10.3-8 10.3S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 4v15m-5-5 5 5 5-5"/></symbol><symbol id="ico-left" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></symbol><symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.7l3.1 1.8"/></symbol></svg>
 <header class="topbar"><div class="wrap topbar-in">
-  <a class="brand" href="#top" aria-label="مطعم روستيكا، أول الصفحة"><span class="brand-name">روستيكا</span></a>
+  <a class="brand" href="#top" aria-label="مطعم روستيكا، أول الصفحة"><span class="brand-text"><span class="brand-name">روستيكا</span><span class="brand-tag">روستيكا – من الفطير للكريب، كله على مزاجك!</span></span></a>
   <span class="spacer"></span>
-  <span class="topbar-meta">المنصورة · مفتوح ٢٤ ساعة</span>
   <a class="topbar-call" href="tel:01025151919" aria-label="كلم المطعم على 01025151919"><svg><use href="#ico-phone"/></svg><span>اتصل</span></a>
 </div></header>
 
@@ -411,9 +417,9 @@ body.has-cart{padding-block-end:calc(158px + env(safe-area-inset-bottom))}
 <section class="hero">
   <div class="hero-media"><img decoding="async" src="assets/hero-pizza.webp" width="880" height="866" alt="بيتزا من فرن روستيكا بالسحب" fetchpriority="high"></div>
   <div class="wrap hero-in">
-    <p class="en">ROSTIKA · MANSOURA</p>
+    <img decoding="async" class="hero-mark" src="assets/rostika-logo.webp" width="480" height="350" alt="روستيكا" fetchpriority="high">
     <h1>من الفرن<br><em>لدراعك</em></h1>
-    <p class="lede">فطير شرقي وكريب وبيتزا، والأسعار زي ما هي في المنيو.</p>
+    <p class="lede">روستيكا – من الفطير للكريب، كله على مزاجك!</p>
     <a class="btn-cta" href="#menu">اطلب دلوقتي <svg><use href="#ico-down"/></svg></a>
     <p class="hero-phone"><svg><use href="#ico-phone"/></svg> أو كلمنا <a href="tel:01025151919"><bdi>01025151919</bdi></a></p>
   </div>
